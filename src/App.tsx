@@ -8,7 +8,6 @@ import {
   Search, 
   Plus, 
   LogOut, 
-  Bell, 
   Menu, 
   X, 
   Loader2, 
@@ -216,20 +215,16 @@ export default function App() {
     }
   };
 
-  const handleNotificationClick = () => {
-    alert("System Security Status: \n✓ PostgreSQL Connection Pool Connected\n✓ Server-Side Bcrypt Hashing & JWT Enforced\n✓ Role-Based Access Control (ADMIN / MANAGER / GUEST) Active\n✓ Instant Session Revocation & Immutable Security Audit Trail Enabled");
-  };
-
   const allNavItems = [
     { id: 'dashboard' as View, label: 'Dashboard', icon: LayoutDashboard },
     { id: 'orders' as View, label: 'Orders', icon: MessageSquare },
     { id: 'inventory' as View, label: 'Inventory', icon: Package },
-    { id: 'stock-movements' as View, label: 'Stock Movements', icon: ArrowLeftRight },
-    { id: 'purchase-orders' as View, label: 'Purchase Orders', icon: ShoppingCart },
+    { id: 'stock-movements' as View, label: 'Stock movements', icon: ArrowLeftRight },
+    { id: 'purchase-orders' as View, label: 'Purchase orders', icon: ShoppingCart },
     { id: 'categories' as View, label: 'Categories', icon: Tags },
     { id: 'reports' as View, label: 'Reports', icon: FileText },
-    { id: 'activity-logs' as View, label: 'Activity Logs', icon: History },
-    { id: 'users' as View, label: 'User Accounts', icon: Users },
+    { id: 'activity-logs' as View, label: 'Activity log', icon: History },
+    { id: 'users' as View, label: 'User accounts', icon: Users },
   ];
 
   // RBAC Filtered Navigation Items
@@ -250,11 +245,9 @@ export default function App() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-[#FAF8F5]">
-        <div className="p-4 bg-white rounded-3xl border border-amber-900/10 shadow-sm mb-4">
-          <SakaHomesLogo size="lg" showSubtitle />
-        </div>
-        <Loader2 className="w-8 h-8 animate-spin text-[#E54818]" />
+      <div className="flex flex-col items-center justify-center gap-6 min-h-screen bg-[#FAF8F5]">
+        <SakaHomesLogo size="lg" showSubtitle />
+        <Loader2 className="w-5 h-5 animate-spin text-stone-400" />
       </div>
     );
   }
@@ -262,112 +255,102 @@ export default function App() {
   if (!appUser) {
     return (
       <div className="min-h-screen bg-[#FAF8F5] flex flex-col lg:flex-row relative overflow-hidden">
-        {/* Left Column - Luxury Real Estate Split Hero Panel with Building Photo Background */}
-        <div className="hidden lg:flex lg:w-7/12 relative overflow-hidden flex-col justify-between p-12 lg:p-16 text-white border-r border-slate-900/40">
-          {/* Architectural Background Image */}
-          <div 
-            className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 scale-105"
+        {/* Left: building photo with the product statement on its calm lower area */}
+        <div className="hidden lg:flex lg:w-7/12 relative overflow-hidden flex-col p-12 text-white">
+          <div
+            className="absolute inset-0 bg-cover bg-center"
             style={{ backgroundImage: `url(${loginBg})` }}
           />
-          {/* Elegant Dark Gradient & Brand Vignette Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-slate-950/70 to-slate-950/40 backdrop-blur-[0.5px]" />
-          <div className="absolute top-0 right-0 -mt-16 -mr-16 w-96 h-96 bg-[#E54818]/25 rounded-full blur-3xl pointer-events-none" />
+          {/* Neutral scrim for legibility, dark at the bottom where the text sits */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20" />
 
-          {/* Top Brand Header */}
           <div className="relative z-10">
-            <div className="bg-black/40 backdrop-blur-md px-5 py-3 rounded-2xl border border-white/20 inline-block shadow-lg">
-              <SakaHomesLogo variant="white" size="lg" showSubtitle />
-            </div>
+            <SakaHomesLogo variant="white" size="lg" showSubtitle />
           </div>
 
-          {/* Middle Value Proposition */}
-          <div className="relative z-10 my-auto py-12 space-y-6 max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E54818]/80 text-white text-xs font-bold shadow-md">
-              <span>Saka Homes Architecture & Operations</span>
-            </div>
-            <h1 className="text-4xl xl:text-5xl font-heading font-bold tracking-tight text-white leading-[1.15] drop-shadow-md">
-              Saka Homes Inventory Security & Operations Portal
+          <div className="relative z-10 mt-auto space-y-4 max-w-lg pb-12">
+            <h1 className="text-4xl xl:text-5xl font-medium tracking-[-0.02em] text-white leading-[1.08]">
+              Building materials, tracked from warehouse to site
             </h1>
-            
-            <p className="text-slate-200 text-sm xl:text-base leading-relaxed drop-shadow-sm">
-              Sign in with your assigned account credentials. The portal automatically resolves your workspace permissions based on your assigned role (Admin or Viewer).
+            <p className="text-base leading-relaxed text-white/75">
+              Stock levels, site dispatches and purchase orders for Saka Homes projects in one place
             </p>
           </div>
 
-          <div className="relative z-10 text-xs text-slate-300 font-medium flex items-center justify-between">
-            <span>© {new Date().getFullYear()} Saka Homes Construction & Real Estate Development Ltd.</span>
-            <span className="text-[11px] text-slate-400">Accra, Ghana</span>
+          <div className="relative z-10 text-[13px] text-white/60 flex items-center justify-between">
+            <span>© {new Date().getFullYear()} Saka Homes Construction & Real Estate Development Ltd</span>
+            <span>Accra, Ghana</span>
           </div>
         </div>
 
-        {/* Right Column - Unified Credentials Login Card with Subtle Architectural Watermark */}
+        {/* Right: sign-in form */}
         <div className="w-full lg:w-5/12 flex items-center justify-center p-4 sm:p-8 lg:p-12 bg-[#FAF8F5] min-h-screen relative">
-          {/* Architectural watermark: stronger on mobile (full-page backdrop), quieter on the desktop form column */}
-          <div 
-            className="absolute inset-0 bg-cover bg-center opacity-[0.10] lg:opacity-[0.05] pointer-events-none"
+          {/* Photo watermark only on small screens, where the photo panel is hidden */}
+          <div
+            className="absolute inset-0 bg-cover bg-center opacity-[0.08] lg:hidden pointer-events-none"
             style={{ backgroundImage: `url(${loginBg})` }}
           />
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="max-w-md w-full bg-white/95 backdrop-blur-sm rounded-3xl shadow-xl shadow-slate-950/5 p-6 sm:p-10 space-y-6 sm:space-y-8 border border-slate-200/80 relative z-10"
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-sm w-full bg-white rounded-2xl border border-stone-900/[0.08] shadow-[0_8px_24px_rgba(0,0,0,0.06)] p-6 sm:p-8 space-y-6 relative z-10"
           >
-            <div className="space-y-4 flex flex-col items-center text-center">
-              <div className="p-4 bg-[#FAF8F5] rounded-3xl border border-amber-900/10 shadow-2xs">
-                <SakaHomesLogo size="lg" showSubtitle />
+            <div className="space-y-4">
+              <div className="lg:hidden">
+                <SakaHomesLogo size="md" showSubtitle />
               </div>
               <div className="space-y-1">
-                <h2 className="text-2xl font-heading font-extrabold text-[#1E1B4B]">Portal Sign In</h2>
-                <p className="text-slate-500 text-xs">Enter your credentials to access your assigned inventory workspace.</p>
+                <h2 className="text-2xl font-medium text-stone-900">Sign in</h2>
+                <p className="text-sm text-stone-500">
+                  Use the account your administrator set up for you. Your role (Admin, Manager or Guest) decides what you can see and change.
+                </p>
               </div>
             </div>
-            
-            <div className="space-y-5">
+
+            <div className="space-y-4">
               <form onSubmit={handlePostgresAuth} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-extrabold text-[#1E1B4B] uppercase tracking-wider mb-1.5">
-                    Username or Email
+                <div className="space-y-2">
+                  <label htmlFor="login-username" className="block text-[13px] font-medium text-stone-700">
+                    Username or email
                   </label>
                   <div className="relative">
-                    <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                    <input 
-                      type="text" 
+                    <Mail className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" strokeWidth={1.5} />
+                    <input
+                      id="login-username"
+                      type="text"
                       required
                       value={usernameInput}
                       onChange={(e) => setUsernameInput(e.target.value)}
-                      placeholder="Username or email"
                       autoComplete="username"
-                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-[#1E1B4B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E54818] transition-all"
+                      className="w-full h-10 pl-9 pr-3 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors"
                     />
                   </div>
                 </div>
 
-                <div>
-                  <label className="block text-xs font-extrabold text-[#1E1B4B] uppercase tracking-wider mb-1.5">
+                <div className="space-y-2">
+                  <label htmlFor="login-password" className="block text-[13px] font-medium text-stone-700">
                     Password
                   </label>
                   <div className="relative">
-                    <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                    <input 
-                      type={showPassword ? 'text' : 'password'} 
+                    <Lock className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" strokeWidth={1.5} />
+                    <input
+                      id="login-password"
+                      type={showPassword ? 'text' : 'password'}
                       required
                       value={passwordInput}
                       onChange={(e) => setPasswordInput(e.target.value)}
-                      placeholder="••••••••"
                       autoComplete="current-password"
-                      className="w-full pl-10 pr-10 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-[#1E1B4B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E54818] transition-all"
+                      className="w-full h-10 pl-9 pr-10 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors p-1"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded text-stone-400 hover:text-stone-700 transition-colors"
                       title={showPassword ? "Hide password" : "Show password"}
+                      aria-label={showPassword ? "Hide password" : "Show password"}
                     >
-                      {showPassword ? (
-                        <EyeOff className="w-4 h-4" />
-                      ) : (
-                        <Eye className="w-4 h-4" />
-                      )}
+                      {showPassword ? <EyeOff className="w-4 h-4" strokeWidth={1.5} /> : <Eye className="w-4 h-4" strokeWidth={1.5} />}
                     </button>
                   </div>
                 </div>
@@ -375,47 +358,40 @@ export default function App() {
                 <button
                   type="submit"
                   disabled={isLoggingIn}
-                  className="w-full py-3.5 bg-[#E54818] text-white rounded-xl text-xs font-bold shadow-md shadow-orange-600/20 hover:bg-[#C83A0F] active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed mt-2"
+                  className="w-full h-10 bg-[#E54818] text-white rounded-lg text-sm font-medium hover:bg-[#C83A0F] active:scale-[0.98] transition-[background-color,transform] flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {isLoggingIn ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin text-white" />
-                      <span>Signing in...</span>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Signing in</span>
                     </>
                   ) : (
-                    <span>Sign In</span>
+                    <span>Sign in</span>
                   )}
                 </button>
               </form>
 
               {authError && (
-                <motion.div 
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
+                <motion.div
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                   className={cn(
-                    "p-4 rounded-xl text-xs text-left flex items-start gap-2.5 border",
-                    authError.includes('inactivity') 
-                      ? "bg-amber-50 border-amber-200 text-amber-900" 
-                      : "bg-rose-50 border-rose-200 text-rose-700"
+                    "p-3 rounded-lg text-[13px] flex items-start gap-2 border",
+                    authError.includes('inactivity')
+                      ? "bg-amber-50 border-amber-900/10 text-amber-900"
+                      : "bg-red-50 border-red-900/10 text-red-800"
                   )}
                 >
                   {authError.includes('inactivity') ? (
-                    <Clock className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
+                    <Clock className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.5} />
                   ) : (
-                    <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
+                    <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.5} />
                   )}
-                  <div className="space-y-0.5">
-                    {authError.includes('inactivity') && (
-                      <p className="font-extrabold text-[11px] uppercase tracking-wider text-amber-800">
-                        Session Inactivity Timeout
-                      </p>
-                    )}
-                    <p className="leading-relaxed">{authError}</p>
-                  </div>
+                  <p className="leading-5">{authError}</p>
                 </motion.div>
               )}
             </div>
-            
           </motion.div>
         </div>
       </div>
@@ -436,123 +412,107 @@ export default function App() {
     );
   }
 
+  const roleLabel = appUser.role === 'ADMIN' ? 'Admin' : appUser.role === 'MANAGER' ? 'Manager' : 'Guest, read only';
+
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-[#FAF8F5] text-[#1E1B4B] font-sans antialiased">
-      {/* Sidebar Mobile Toggle Floating Button */}
+    <div className="flex h-screen w-full overflow-hidden bg-[#FAF8F5] text-stone-900 font-sans antialiased">
+      {/* Mobile menu button */}
       {!sidebarOpen && (
-        <button 
+        <button
           onClick={() => setSidebarOpen(true)}
-          className="lg:hidden fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#E54818] text-white rounded-2xl shadow-2xl items-center justify-center flex hover:bg-[#C83A0F] active:scale-95 transition-all"
+          aria-label="Open menu"
+          className="lg:hidden fixed bottom-6 right-6 z-50 w-12 h-12 bg-[#15131D] text-white rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.18)] flex items-center justify-center active:scale-[0.97] transition-transform"
         >
-          <Menu className="w-6 h-6" />
+          <Menu className="w-5 h-5" strokeWidth={1.5} />
         </button>
       )}
 
-      {/* Modern Luxury Saka Homes Sidebar */}
+      {/* Sidebar */}
       <AnimatePresence>
         {sidebarOpen && (
           <>
-            {/* Mobile Backdrop Overlay */}
+            {/* Mobile backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
               onClick={() => setSidebarOpen(false)}
-              className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40 lg:hidden"
+              className="fixed inset-0 bg-black/50 z-40 lg:hidden"
             />
 
             <motion.aside
-              initial={{ x: -320 }}
+              initial={{ x: -280 }}
               animate={{ x: 0 }}
-              exit={{ x: -320 }}
-              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed lg:static top-0 left-0 z-50 lg:z-auto w-72 h-[100dvh] max-h-[100dvh] lg:h-full lg:max-h-full bg-[#181335] text-purple-100 border-r border-purple-950/60 flex flex-col print:hidden shadow-2xl overflow-hidden shrink-0"
+              exit={{ x: -280 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed lg:static top-0 left-0 z-50 lg:z-auto w-64 h-[100dvh] max-h-[100dvh] lg:h-full lg:max-h-full bg-[#15131D] text-[#ECEAF2] border-r border-white/[0.06] flex flex-col print:hidden overflow-hidden shrink-0"
             >
-              {/* Header Branding */}
-              <div className="p-5 pb-4 flex items-center justify-between border-b border-purple-900/40 bg-[#120E2B] shrink-0">
+              {/* Brand */}
+              <div className="h-16 px-4 flex items-center justify-between shrink-0">
                 <SakaHomesLogo variant="white" size="md" showSubtitle />
-                <button 
-                  onClick={() => setSidebarOpen(false)} 
-                  className="lg:hidden p-1.5 rounded-lg text-purple-300 hover:text-white hover:bg-purple-900/50 transition-colors"
+                <button
+                  onClick={() => setSidebarOpen(false)}
+                  aria-label="Close menu"
+                  className="lg:hidden p-1.5 rounded-md text-[#A8A5B6] hover:text-white hover:bg-white/[0.06] transition-colors"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-4 h-4" strokeWidth={1.5} />
                 </button>
               </div>
 
-              {/* Warehouse Location Pill */}
-              <div className="px-5 py-3.5 shrink-0">
-                <div className="bg-purple-950/60 border border-purple-800/40 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs text-purple-200">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#E54818] animate-pulse" />
-                    <span className="font-bold text-white">Central Warehouse</span>
-                  </div>
-                  <span className="text-[10px] font-extrabold text-orange-400 bg-purple-900/80 px-2 py-0.5 rounded-md border border-purple-700/60">ACCRA</span>
+              {/* Location tag (signature: docket-style mono tag) */}
+              <div className="px-4 pb-4 shrink-0">
+                <div className="h-9 px-3 rounded-lg border border-white/[0.08] flex items-center justify-between text-[13px]">
+                  <span className="text-[#ECEAF2]">Central warehouse</span>
+                  <span className="font-mono text-xs text-[#A8A5B6] border border-white/[0.12] rounded px-1.5 leading-5">Accra</span>
                 </div>
               </div>
 
-              {/* Navigation Items */}
-              <nav className="flex-1 px-3 space-y-1.5 py-2 lg:py-3 overflow-y-auto min-h-0 overscroll-contain">
-                <p className="px-3 text-[10px] font-bold uppercase tracking-widest text-purple-400/70 mb-1">Navigation</p>
-                {navItems.map((item) => {
-                  const Icon = item.icon;
-                  const isActive = activeView === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      onClick={() => handleNavigate(item.id)}
-                      className={cn(
-                        "w-full flex items-center gap-3.5 px-3.5 py-2.5 sm:py-3 rounded-xl text-xs font-semibold transition-all group relative",
-                        isActive 
-                          ? "bg-gradient-to-r from-[#E54818] to-[#C83A0F] text-white shadow-lg shadow-orange-950/40" 
-                          : "text-purple-200/70 hover:bg-purple-900/30 hover:text-white"
-                      )}
-                    >
-                      <Icon className={cn("w-4 h-4 transition-transform group-hover:scale-110", isActive ? "text-white" : "text-purple-300/60 group-hover:text-orange-400")} />
-                      <span className="font-semibold text-sm">{item.label}</span>
-                      {isActive && (
-                        <motion.div 
-                          layoutId="activeTabGlow" 
-                          className="ml-auto w-2 h-2 rounded-full bg-amber-300 shadow-sm"
-                        />
-                      )}
-                    </button>
-                  );
-                })}
+              {/* Navigation */}
+              <nav className="flex-1 px-2 overflow-y-auto min-h-0 overscroll-contain" aria-label="Main">
+                <p className="px-3 mb-2 text-xs text-[#858293]">Navigation</p>
+                <div className="space-y-0.5">
+                  {navItems.map((item) => {
+                    const Icon = item.icon;
+                    const isActive = activeView === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        onClick={() => handleNavigate(item.id)}
+                        aria-current={isActive ? 'page' : undefined}
+                        className={cn(
+                          "w-full h-9 flex items-center gap-2.5 px-3 rounded-lg text-sm transition-colors",
+                          isActive
+                            ? "bg-white/[0.08] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                            : "text-[#A8A5B6] hover:bg-white/[0.04] hover:text-[#ECEAF2]"
+                        )}
+                      >
+                        <Icon className={cn("w-4 h-4 shrink-0", isActive ? "text-[#E54818]" : "text-[#858293]")} strokeWidth={1.5} />
+                        <span>{item.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </nav>
 
-              {/* Sidebar Footer User Card with Safe Area Inset Support on Mobile and Tight Padding on Laptop */}
-              <div className="p-3.5 sm:p-4 border-t border-purple-900/40 bg-[#120E2B] shrink-0 pb-[max(1.25rem,calc(env(safe-area-inset-bottom)+0.75rem))] lg:pb-4">
-                <div className="bg-[#211A48] border border-purple-800/40 rounded-2xl p-3 space-y-2.5 shadow-inner">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#E54818] to-purple-600 flex items-center justify-center text-white font-black text-xs uppercase shadow-sm shrink-0">
-                      {appUser.username[0].toUpperCase()}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="font-bold text-xs text-white truncate">{appUser.fullName}</p>
-                      <div className="mt-0.5">
-                        {appUser.role === 'ADMIN' ? (
-                          <span className="inline-block px-1.5 py-0.5 bg-orange-500/20 border border-orange-500/40 text-orange-300 rounded text-[9px] font-extrabold uppercase tracking-wider">
-                            Admin Access
-                          </span>
-                        ) : appUser.role === 'MANAGER' ? (
-                          <span className="inline-block px-1.5 py-0.5 bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 rounded text-[9px] font-extrabold uppercase tracking-wider">
-                            Manager (Ops)
-                          </span>
-                        ) : (
-                          <span className="inline-block px-1.5 py-0.5 bg-blue-500/20 border border-blue-500/40 text-blue-300 rounded text-[9px] font-extrabold uppercase tracking-wider">
-                            Guest (Read Only)
-                          </span>
-                        )}
-                      </div>
-                    </div>
+              {/* Account */}
+              <div className="p-3 border-t border-white/[0.06] shrink-0 pb-[max(1rem,calc(env(safe-area-inset-bottom)+0.75rem))] lg:pb-3">
+                <div className="flex items-center gap-2.5 px-1">
+                  <div className="w-8 h-8 rounded-lg bg-white/[0.08] flex items-center justify-center text-[13px] font-medium text-[#ECEAF2] shrink-0">
+                    {appUser.username[0].toUpperCase()}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-[13px] text-[#ECEAF2] truncate">{appUser.fullName}</p>
+                    <p className="text-xs text-[#858293] truncate">{roleLabel}</p>
                   </div>
                   <button
                     id="sidebar-sign-out-btn"
                     onClick={() => handleLogout(true)}
-                    className="w-full flex items-center justify-center gap-2 py-2.5 px-3 bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 rounded-xl text-xs font-bold text-rose-200 hover:text-white transition-all active:scale-[0.98] shadow-xs"
+                    title="Sign out"
+                    aria-label="Sign out"
+                    className="p-2 rounded-md text-[#A8A5B6] hover:text-white hover:bg-white/[0.06] transition-colors"
                   >
-                    <LogOut className="w-3.5 h-3.5 text-rose-400" />
-                    <span>Sign Out</span>
+                    <LogOut className="w-4 h-4" strokeWidth={1.5} />
                   </button>
                 </div>
               </div>
@@ -561,67 +521,58 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Main Content Area */}
+      {/* Main content */}
       <main className="flex-1 flex flex-col min-w-0 h-full overflow-y-auto">
-        {/* Glassmorphic Top Bar */}
-        <header className="sticky top-0 z-30 bg-[#FAF8F5]/90 backdrop-blur-xl border-b border-amber-900/10 px-3 sm:px-6 py-3 sm:py-4 print:hidden shadow-2xs">
-          <div className="flex items-center justify-between gap-2 sm:gap-4">
-            <div className="flex-1 flex items-center gap-2 sm:gap-3">
+        <header className="sticky top-0 z-30 h-16 shrink-0 bg-[#FAF8F5] border-b border-stone-900/[0.08] px-4 sm:px-6 flex items-center print:hidden">
+          <div className="w-full flex items-center justify-between gap-3">
+            <div className="flex-1 flex items-center gap-2">
               {!sidebarOpen && (
-                <button 
-                  onClick={() => setSidebarOpen(true)} 
-                  className="p-2 hover:bg-slate-200/60 rounded-xl transition-colors text-slate-700 shrink-0"
-                  title="Open Menu"
+                <button
+                  onClick={() => setSidebarOpen(true)}
+                  className="p-2 rounded-lg text-stone-600 hover:bg-stone-900/[0.05] transition-colors shrink-0"
+                  title="Open menu"
+                  aria-label="Open menu"
                 >
-                  <Menu className="w-5 h-5" />
+                  <Menu className="w-4 h-4" strokeWidth={1.5} />
                 </button>
               )}
-              <div className="relative flex-1 max-w-xl">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-                <input 
-                  type="text"
-                  placeholder="Search materials, PO numbers, site dispatches..."
-                  className="w-full bg-white hover:bg-white focus:bg-white border border-amber-900/15 rounded-xl pl-9 sm:pl-10 pr-4 sm:pr-12 py-2 sm:py-2.5 text-xs font-semibold text-[#1E1B4B] outline-none focus:border-[#E54818] focus:ring-4 focus:ring-[#E54818]/10 transition-all placeholder:text-slate-400"
+              <div className="relative flex-1 max-w-md">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" strokeWidth={1.5} />
+                <input
+                  type="search"
+                  placeholder="Search"
+                  aria-label="Search materials and orders"
+                  className="w-full h-9 bg-white border border-stone-900/[0.10] rounded-lg pl-9 pr-3 text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors placeholder:text-stone-400"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
               </div>
             </div>
-            
-            <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-              <button 
-                onClick={handleNotificationClick}
-                className="relative p-2 sm:p-2.5 rounded-xl border border-amber-900/15 bg-white text-slate-700 hover:border-[#E54818]/40 hover:text-[#E54818] transition-all shadow-2xs"
-                title="System Notifications"
-              >
-                <Bell className="w-4 h-4" />
-                <span className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 w-2 h-2 rounded-full bg-[#E54818] ring-2 ring-white animate-pulse" />
-              </button>
 
-              <button 
+            <div className="flex items-center gap-2 shrink-0">
+              <button
                 onClick={handleGlobalAdd}
-                className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 bg-[#E54818] text-white rounded-xl text-xs font-bold shadow-md shadow-orange-600/20 hover:bg-[#C83A0F] hover:shadow-lg hover:-translate-y-0.5 transition-all active:scale-95"
+                className="h-9 flex items-center gap-1.5 px-3 sm:px-4 bg-[#E54818] text-white rounded-lg text-sm font-medium hover:bg-[#C83A0F] active:scale-[0.98] transition-[background-color,transform]"
               >
-                <Plus className="w-4 h-4" />
-                <span className="hidden xs:inline sm:inline">New Item</span>
+                <Plus className="w-4 h-4" strokeWidth={1.5} />
+                <span className="hidden sm:inline">New item</span>
               </button>
 
-              {/* Quick Sign Out button in Top Bar */}
               <button
                 id="header-sign-out-btn"
                 onClick={() => handleLogout(true)}
-                className="p-2 sm:py-2.5 sm:px-3 rounded-xl border border-rose-200/80 bg-rose-50/80 text-rose-700 hover:bg-rose-100 hover:border-rose-300 transition-all shadow-2xs flex items-center gap-1.5 active:scale-95"
-                title="Sign Out"
+                className="h-9 px-2.5 sm:px-3 rounded-lg border border-stone-900/[0.10] bg-white text-stone-700 hover:bg-stone-50 transition-colors flex items-center gap-1.5"
+                title="Sign out"
               >
-                <LogOut className="w-4 h-4 text-rose-600 shrink-0" />
-                <span className="hidden md:inline text-xs font-bold text-rose-700">Sign Out</span>
+                <LogOut className="w-4 h-4 text-stone-500 shrink-0" strokeWidth={1.5} />
+                <span className="hidden md:inline text-sm">Sign out</span>
               </button>
             </div>
           </div>
         </header>
 
         {/* Dynamic View Viewport */}
-        <div className="flex-1 p-3.5 sm:p-6 md:p-8 max-w-7xl w-full mx-auto">
+        <div className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeView}

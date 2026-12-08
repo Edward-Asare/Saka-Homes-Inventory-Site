@@ -307,13 +307,13 @@ export default function StockMovements({
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 print:hidden">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-heading font-extrabold tracking-tight text-[#1E1B4B]">Stock Movements & Site Dispatches</h1>
-          <p className="text-slate-500 text-xs sm:text-sm">Track materials issued out to site, restocked, or adjusted with real-time stock updates.</p>
+          <h1 className="text-[28px] leading-tight font-medium text-stone-900">Stock movements</h1>
+          <p className="text-stone-500 text-xs sm:text-sm">Track materials issued out to site, restocked, or adjusted with real-time stock updates.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <button 
             onClick={handleExportCSV}
-            className="flex items-center gap-2 px-3.5 py-2 border border-slate-200 bg-white rounded-xl text-xs font-bold text-[#1E1B4B] hover:bg-[#FAF8F5] transition-all shadow-2xs"
+            className="flex items-center gap-2 px-3 py-2 border border-stone-200 bg-white rounded-xl text-xs font-medium text-[#1F1B16] hover:bg-[#FAF8F5] transition-colors shadow-2xs"
             title="Export CSV spreadsheet"
           >
             <FileDown className="w-4 h-4 text-[#E54818]" />
@@ -321,7 +321,7 @@ export default function StockMovements({
           </button>
           <button 
             onClick={handleExportPDF}
-            className="flex items-center gap-2 px-3.5 py-2 border border-purple-200 bg-purple-50/60 rounded-xl text-xs font-bold text-[#1E1B4B] hover:bg-purple-100/60 transition-all shadow-2xs"
+            className="flex items-center gap-2 px-3 py-2 border border-stone-200 bg-stone-50/60 rounded-xl text-xs font-medium text-[#1F1B16] hover:bg-stone-100/60 transition-colors shadow-2xs"
             title="Export formatted PDF table report"
           >
             <FileText className="w-4 h-4 text-[#2B1A70]" />
@@ -335,7 +335,7 @@ export default function StockMovements({
               }
               handleOpenRestockModal();
             }}
-            className="flex items-center gap-2 px-3.5 py-2 bg-[#1E1B4B] text-white rounded-xl text-xs font-bold shadow hover:bg-purple-950 transition-all"
+            className="flex items-center gap-2 px-3 py-2 bg-[#1F1B16] text-white rounded-xl text-xs font-medium shadow hover:bg-stone-950 transition-colors"
           >
             <RefreshCw className="w-4 h-4 text-amber-300" />
             <span>Restock</span>
@@ -348,55 +348,55 @@ export default function StockMovements({
               }
               handleOpenIssueModal();
             }}
-            className="flex items-center gap-2 px-4 py-2 bg-[#E54818] text-white rounded-xl font-bold shadow-md shadow-orange-600/20 hover:bg-[#C83A0F] transition-all text-xs"
+            className="flex items-center gap-2 px-4 py-2 bg-[#E54818] text-white rounded-xl font-medium hover:bg-[#C83A0F] transition-colors text-xs"
           >
             <Send className="w-4 h-4" />
-            <span>Issue / Dispatch</span>
+            <span>Issue / dispatch</span>
           </button>
         </div>
       </div>
 
       {/* Summary Stat Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 print:hidden">
-        <div className="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-2xs flex items-center justify-between">
+        <div className="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-2xs flex items-center justify-between">
           <div>
-            <p className="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider">Total Dispatched Out</p>
-            <p className="text-3xl font-heading font-extrabold text-[#E54818] mt-1">{totalIssuedCount}</p>
-            <p className="text-xs text-slate-500 mt-1">Material units issued to site</p>
+            <p className="text-xs font-medium text-stone-400">Total dispatched out</p>
+            <p className="text-3xl font-heading font-medium text-[#E54818] mt-1">{totalIssuedCount}</p>
+            <p className="text-xs text-stone-500 mt-1">Material units issued to site</p>
           </div>
-          <div className="p-3.5 bg-orange-50 text-[#E54818] rounded-2xl border border-orange-100">
+          <div className="p-3 bg-orange-50 text-[#E54818] rounded-2xl border border-orange-100">
             <Send className="w-6 h-6" />
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-2xs flex items-center justify-between">
+        <div className="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-2xs flex items-center justify-between">
           <div>
-            <p className="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider">Total Restocked</p>
-            <p className="text-3xl font-heading font-extrabold text-[#1E1B4B] mt-1">{totalRestockedCount}</p>
-            <p className="text-xs text-slate-500 mt-1">Units received into storage</p>
+            <p className="text-xs font-medium text-stone-400">Total restocked</p>
+            <p className="text-3xl font-heading font-medium text-[#1F1B16] mt-1">{totalRestockedCount}</p>
+            <p className="text-xs text-stone-500 mt-1">Units received into storage</p>
           </div>
-          <div className="p-3.5 bg-purple-50 text-[#1E1B4B] rounded-2xl border border-purple-100">
+          <div className="p-3 bg-stone-50 text-[#1F1B16] rounded-2xl border border-stone-100">
             <RefreshCw className="w-6 h-6" />
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-2xs flex items-center justify-between">
+        <div className="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-2xs flex items-center justify-between">
           <div>
-            <p className="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider">Low/Out of Stock</p>
-            <p className="text-3xl font-heading font-extrabold text-rose-600 mt-1">{lowStockItems.length}</p>
-            <p className="text-xs text-slate-500 mt-1">Requires reorder dispatch</p>
+            <p className="text-xs font-medium text-stone-400">Low/out of stock</p>
+            <p className="text-3xl font-heading font-medium text-rose-600 mt-1">{lowStockItems.length}</p>
+            <p className="text-xs text-stone-500 mt-1">Requires reorder dispatch</p>
           </div>
-          <div className="p-3.5 bg-rose-50 text-rose-600 rounded-2xl border border-rose-100">
+          <div className="p-3 bg-rose-50 text-rose-600 rounded-2xl border border-rose-100">
             <AlertTriangle className="w-6 h-6" />
           </div>
         </div>
       </div>
 
       {/* Date Filter & Preset Bar */}
-      <div className="bg-white p-5 rounded-3xl border-2 border-[#E2E8F0] shadow-sm space-y-4 print:hidden">
+      <div className="bg-white p-5 rounded-2xl border-2 border-[#E7E5E4] shadow-sm space-y-4 print:hidden">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-xs font-bold text-[#1E293B]">
-            <Filter className="w-4 h-4 text-blue-600" />
+          <div className="flex items-center gap-2 text-xs font-medium text-[#292524]">
+            <Filter className="w-4 h-4 text-stone-600" />
             <span>Date Scope Filter (Applies to Table & CSV Export):</span>
           </div>
           {/* Quick Date Presets */}
@@ -406,10 +406,10 @@ export default function StockMovements({
                 key={preset}
                 onClick={() => handlePresetChange(preset)}
                 className={cn(
-                  "px-3 py-1.5 rounded-xl text-xs font-bold transition-all",
+                  "px-3 py-1.5 rounded-xl text-xs font-medium transition-colors",
                   datePreset === preset
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "bg-[#F1F5F9] text-[#64748B] hover:bg-[#E2E8F0] hover:text-[#1E293B]"
+                    ? "bg-stone-900 text-white"
+                    : "bg-[#F5F5F4] text-[#6F675C] hover:bg-[#E7E5E4] hover:text-[#292524]"
                 )}
               >
                 {preset === 'ALL' ? 'All Time' :
@@ -423,11 +423,11 @@ export default function StockMovements({
         </div>
 
         {/* Date Inputs */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end pt-2 border-t border-[#F1F5F9]">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end pt-2 border-t border-[#F5F5F4]">
           <div className="space-y-1">
-            <label className="text-[10px] font-black uppercase text-[#64748B] tracking-wider flex items-center gap-1">
-              <CalendarIcon className="w-3 h-3 text-blue-600" />
-              From Date
+            <label className="text-xs font-semibold text-[#6F675C] flex items-center gap-1">
+              <CalendarIcon className="w-3 h-3 text-stone-600" />
+              From date
             </label>
             <input 
               type="date" 
@@ -436,14 +436,14 @@ export default function StockMovements({
                 setStartDate(e.target.value);
                 setDatePreset('CUSTOM');
               }}
-              className="w-full px-3 py-2 bg-[#F1F5F9] rounded-xl outline-none focus:ring-2 focus:ring-blue-400 border border-transparent focus:bg-white text-xs font-bold text-[#1E293B] transition-all"
+              className="w-full px-3 py-2 bg-[#F5F5F4] rounded-xl outline-none focus:ring-2 focus:ring-stone-400 border border-transparent focus:bg-white text-xs font-medium text-[#292524] transition-colors"
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-[10px] font-black uppercase text-[#64748B] tracking-wider flex items-center gap-1">
-              <CalendarIcon className="w-3 h-3 text-blue-600" />
-              To Date
+            <label className="text-xs font-semibold text-[#6F675C] flex items-center gap-1">
+              <CalendarIcon className="w-3 h-3 text-stone-600" />
+              To date
             </label>
             <input 
               type="date" 
@@ -452,12 +452,12 @@ export default function StockMovements({
                 setEndDate(e.target.value);
                 setDatePreset('CUSTOM');
               }}
-              className="w-full px-3 py-2 bg-[#F1F5F9] rounded-xl outline-none focus:ring-2 focus:ring-blue-400 border border-transparent focus:bg-white text-xs font-bold text-[#1E293B] transition-all"
+              className="w-full px-3 py-2 bg-[#F5F5F4] rounded-xl outline-none focus:ring-2 focus:ring-stone-400 border border-transparent focus:bg-white text-xs font-medium text-[#292524] transition-colors"
             />
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-2 rounded-xl border border-blue-100 w-full text-center">
+            <span className="text-xs font-medium text-stone-700 bg-stone-50 px-3 py-2 rounded-xl border border-stone-100 w-full text-center">
               Active: {getDateLabel()} ({filteredMovements.length} logs)
             </span>
           </div>
@@ -476,10 +476,10 @@ export default function StockMovements({
             key={tab.id}
             onClick={() => setFilterType(tab.id)}
             className={cn(
-              "px-4 py-2 rounded-xl text-xs font-bold tracking-wider transition-all",
+              "px-4 py-2 rounded-xl text-xs font-medium transition-colors",
               filterType === tab.id 
-                ? "bg-blue-600 text-white shadow-sm" 
-                : "bg-white border-2 border-[#E2E8F0] text-[#64748B] hover:border-blue-200"
+                ? "bg-stone-900 text-white" 
+                : "bg-white border-2 border-[#E7E5E4] text-[#6F675C] hover:border-stone-200"
             )}
           >
             {tab.label}
@@ -488,54 +488,54 @@ export default function StockMovements({
       </div>
 
       {/* Movements Table */}
-      <div className="bg-white rounded-3xl border-2 border-[#E2E8F0] shadow-sm overflow-hidden">
-        <div className="p-6 border-b border-[#E2E8F0] flex items-center justify-between">
+      <div className="bg-white rounded-2xl border-2 border-[#E7E5E4] shadow-sm overflow-hidden">
+        <div className="p-6 border-b border-[#E7E5E4] flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-bold">Movement Audit Log</h2>
-            <p className="text-xs text-[#64748B]">Complete history of material dispatches, site issues, and store restocks.</p>
+            <h2 className="text-xl font-medium">Movement audit log</h2>
+            <p className="text-xs text-[#6F675C]">Complete history of material dispatches, site issues, and store restocks.</p>
           </div>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left min-w-[1100px]">
-            <thead className="bg-[#F8FAFC]">
+            <thead className="bg-[#FAFAF9]">
               <tr>
-                <th className="px-6 py-4 text-[10px] font-black text-[#64748B] uppercase tracking-[0.1em]">Ref Code & Date</th>
-                <th className="px-6 py-4 text-[10px] font-black text-[#64748B] uppercase tracking-[0.1em]">Type</th>
-                <th className="px-6 py-4 text-[10px] font-black text-[#64748B] uppercase tracking-[0.1em]">Item Name</th>
-                <th className="px-6 py-4 text-[10px] font-black text-[#64748B] uppercase tracking-[0.1em]">Qty Moved</th>
-                <th className="px-6 py-4 text-[10px] font-black text-[#64748B] uppercase tracking-[0.1em]">Destination / Recipient</th>
-                <th className="px-6 py-4 text-[10px] font-black text-[#64748B] uppercase tracking-[0.1em]">Issued By</th>
-                <th className="px-6 py-4 text-[10px] font-black text-[#64748B] uppercase tracking-[0.1em] print:hidden">Actions</th>
+                <th className="px-6 py-4 text-xs font-semibold text-[#6F675C] tracking-[0.1em]">Ref code & date</th>
+                <th className="px-6 py-4 text-xs font-semibold text-[#6F675C] tracking-[0.1em]">Type</th>
+                <th className="px-6 py-4 text-xs font-semibold text-[#6F675C] tracking-[0.1em]">Item name</th>
+                <th className="px-6 py-4 text-xs font-semibold text-[#6F675C] tracking-[0.1em]">Qty moved</th>
+                <th className="px-6 py-4 text-xs font-semibold text-[#6F675C] tracking-[0.1em]">Destination / recipient</th>
+                <th className="px-6 py-4 text-xs font-semibold text-[#6F675C] tracking-[0.1em]">Issued by</th>
+                <th className="px-6 py-4 text-xs font-semibold text-[#6F675C] tracking-[0.1em] print:hidden">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E8F0]">
+            <tbody className="divide-y divide-[#E7E5E4]">
               {loading ? (
                 Array.from({ length: 5 }).map((_, i) => (
                   <tr key={i} className="animate-pulse">
                     {Array.from({ length: 7 }).map((_, j) => (
-                      <td key={j} className="px-6 py-5"><div className="h-4 bg-gray-100 rounded w-full" /></td>
+                      <td key={j} className="px-6 py-5"><div className="h-4 bg-stone-100 rounded w-full" /></td>
                     ))}
                   </tr>
                 ))
               ) : filteredMovements.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-6 py-20 text-center text-[#94A3B8]">
+                  <td colSpan={7} className="px-6 py-20 text-center text-[#A8A29E]">
                     No stock movement logs found. Click "Issue Item Out" above to record material dispatch.
                   </td>
                 </tr>
               ) : filteredMovements.map((m) => (
-                <tr key={m.id} className="hover:bg-[#F8FAFC] transition-colors">
+                <tr key={m.id} className="hover:bg-[#FAFAF9] transition-colors">
                   <td className="px-6 py-5">
                     <div className="flex flex-col">
-                      <span className="font-mono text-xs font-bold text-[#1E293B]">{m.movementCode}</span>
-                      <span className="text-[11px] text-[#94A3B8]">{m.date}</span>
+                      <span className="font-mono text-xs font-medium text-[#292524]">{m.movementCode}</span>
+                      <span className="text-[11px] text-[#A8A29E]">{m.date}</span>
                     </div>
                   </td>
                   <td className="px-6 py-5">
                     <span className={cn(
-                      "px-3 py-1 rounded-full text-[10px] font-black tracking-wider uppercase inline-flex items-center gap-1",
+                      "px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1",
                       m.movementType === 'ISSUED_OUT' ? "bg-amber-100 text-amber-800" :
-                      m.movementType === 'RESTOCKED' ? "bg-emerald-100 text-emerald-800" : "bg-blue-100 text-blue-800"
+                      m.movementType === 'RESTOCKED' ? "bg-emerald-100 text-emerald-800" : "bg-stone-100 text-stone-800"
                     )}>
                       {m.movementType === 'ISSUED_OUT' && <Send className="w-3 h-3" />}
                       {m.movementType === 'RESTOCKED' && <RefreshCw className="w-3 h-3" />}
@@ -544,27 +544,27 @@ export default function StockMovements({
                   </td>
                   <td className="px-6 py-5">
                     <div className="flex flex-col">
-                      <span className="font-bold text-[#1E293B]">{m.itemName}</span>
-                      <span className="text-[10px] font-mono text-[#94A3B8]">{m.itemCode} ({m.category})</span>
+                      <span className="font-medium text-[#292524]">{m.itemName}</span>
+                      <span className="text-xs font-mono text-[#A8A29E]">{m.itemCode} ({m.category})</span>
                     </div>
                   </td>
                   <td className="px-6 py-5">
                     <span className={cn(
-                      "font-black text-sm",
+                      "font-semibold text-sm",
                       m.movementType === 'ISSUED_OUT' ? "text-amber-600" : "text-emerald-600"
                     )}>
                       {m.movementType === 'ISSUED_OUT' ? `-${m.quantity}` : `+${m.quantity}`} {m.unitOfMeasure}
                     </span>
                   </td>
                   <td className="px-6 py-5">
-                    <div className="flex items-center gap-2 text-xs font-medium text-[#1E293B]">
-                      <Building2 className="w-3.5 h-3.5 text-[#94A3B8]" />
+                    <div className="flex items-center gap-2 text-xs font-medium text-[#292524]">
+                      <Building2 className="w-3.5 h-3.5 text-[#A8A29E]" />
                       <span>{m.recipient}</span>
                     </div>
                   </td>
-                  <td className="px-6 py-5 text-xs text-[#64748B]">
+                  <td className="px-6 py-5 text-xs text-[#6F675C]">
                     <div className="flex items-center gap-1.5">
-                      <UserCheck className="w-3.5 h-3.5 text-[#94A3B8]" />
+                      <UserCheck className="w-3.5 h-3.5 text-[#A8A29E]" />
                       <span>{m.issuedBy}</span>
                     </div>
                   </td>
@@ -592,9 +592,9 @@ export default function StockMovements({
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
+              className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
             >
-              <div className="p-6 border-b border-[#E2E8F0] flex items-center justify-between bg-[#F8FAFC]">
+              <div className="p-6 border-b border-[#E7E5E4] flex items-center justify-between bg-[#FAFAF9]">
                 <div className="flex items-center gap-3">
                   <div className={cn(
                     "p-3 rounded-2xl",
@@ -603,37 +603,37 @@ export default function StockMovements({
                     {modalMode === 'ISSUED_OUT' ? <Send className="w-5 h-5" /> : <RefreshCw className="w-5 h-5" />}
                   </div>
                   <div>
-                    <h2 className="text-xl font-bold">
+                    <h2 className="text-xl font-medium">
                       {modalMode === 'ISSUED_OUT' ? 'Issue Material / Item Out' : 'Restock / Recalibrate Stock'}
                     </h2>
-                    <p className="text-xs text-[#64748B]">Update current stock levels automatically.</p>
+                    <p className="text-xs text-[#6F675C]">Update current stock levels automatically.</p>
                   </div>
                 </div>
-                <button onClick={handleCloseModal} className="p-2 hover:bg-gray-200 rounded-full transition-colors">
+                <button onClick={handleCloseModal} className="p-2 hover:bg-stone-200 rounded-full transition-colors">
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               <form onSubmit={handleSubmitMovement} className="p-6 overflow-y-auto space-y-5">
                 {/* Movement Mode selector */}
-                <div className="flex bg-[#F1F5F9] p-1 rounded-2xl">
+                <div className="flex bg-[#F5F5F4] p-1 rounded-2xl">
                   <button
                     type="button"
                     onClick={() => setModalMode('ISSUED_OUT')}
                     className={cn(
-                      "flex-1 py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2",
-                      modalMode === 'ISSUED_OUT' ? "bg-amber-600 text-white shadow" : "text-[#64748B]"
+                      "flex-1 py-2 rounded-xl text-xs font-medium transition-colors flex items-center justify-center gap-2",
+                      modalMode === 'ISSUED_OUT' ? "bg-amber-600 text-white shadow" : "text-[#6F675C]"
                     )}
                   >
                     <Send className="w-3.5 h-3.5" />
-                    Issue Out
+                    Issue out
                   </button>
                   <button
                     type="button"
                     onClick={() => setModalMode('RESTOCKED')}
                     className={cn(
-                      "flex-1 py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2",
-                      modalMode === 'RESTOCKED' ? "bg-emerald-600 text-white shadow" : "text-[#64748B]"
+                      "flex-1 py-2 rounded-xl text-xs font-medium transition-colors flex items-center justify-center gap-2",
+                      modalMode === 'RESTOCKED' ? "bg-emerald-600 text-white shadow" : "text-[#6F675C]"
                     )}
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
@@ -643,12 +643,12 @@ export default function StockMovements({
 
                 {/* Item Picker */}
                 <div className="space-y-2">
-                  <label className="text-xs font-black uppercase text-[#64748B] tracking-wider">Select Inventory Item</label>
+                  <label className="text-xs font-semibold text-[#6F675C]">Select inventory item</label>
                   <select 
                     value={selectedItemId} 
                     onChange={(e) => setSelectedItemId(e.target.value)}
                     required
-                    className="w-full px-4 py-3 bg-[#F1F5F9] rounded-xl outline-none focus:ring-2 focus:ring-blue-400 border-2 border-transparent focus:bg-white transition-all text-sm font-semibold"
+                    className="w-full px-3 h-10 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors"
                   >
                     {items.map(item => (
                       <option key={item.id} value={item.id}>
@@ -659,19 +659,19 @@ export default function StockMovements({
                 </div>
 
                 {selectedItem && (
-                  <div className="bg-[#F8FAFC] border border-[#E2E8F0] p-4 rounded-2xl text-xs space-y-2">
-                    <div className="flex justify-between items-center text-[#64748B]">
+                  <div className="bg-[#FAFAF9] border border-[#E7E5E4] p-4 rounded-2xl text-xs space-y-2">
+                    <div className="flex justify-between items-center text-[#6F675C]">
                       <span>Current Available Stock:</span>
-                      <span className="font-bold text-[#1E293B]">{currentAvailableStock} {selectedItem.unitOfMeasure}</span>
+                      <span className="font-medium text-[#292524]">{currentAvailableStock} {selectedItem.unitOfMeasure}</span>
                     </div>
-                    <div className="flex justify-between items-center text-[#64748B]">
+                    <div className="flex justify-between items-center text-[#6F675C]">
                       <span>Minimum Stock Level:</span>
-                      <span className="font-bold text-[#1E293B]">{selectedItem.minStockLevel} {selectedItem.unitOfMeasure}</span>
+                      <span className="font-medium text-[#292524]">{selectedItem.minStockLevel} {selectedItem.unitOfMeasure}</span>
                     </div>
-                    <div className="border-t border-[#E2E8F0] pt-2 flex justify-between items-center">
-                      <span className="font-bold">Projected New Stock:</span>
+                    <div className="border-t border-[#E7E5E4] pt-2 flex justify-between items-center">
+                      <span className="font-medium">Projected New Stock:</span>
                       <span className={cn(
-                        "font-black text-sm",
+                        "font-semibold text-sm",
                         willBeLowStock ? "text-red-600" : "text-emerald-600"
                       )}>
                         {calculatedNewStock} {selectedItem.unitOfMeasure}
@@ -680,14 +680,14 @@ export default function StockMovements({
                     {willBeLowStock && currentAvailableStock > 0 && (
                       <div className="bg-amber-50 border border-amber-200 text-amber-800 p-2.5 rounded-xl flex items-center gap-2 mt-2">
                         <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600" />
-                        <p className="text-[11px] font-medium">Warning: This issuance will reduce stock below the Minimum Level ({selectedItem.minStockLevel}) and flag item as <strong>LOW STOCK</strong>.</p>
+                        <p className="text-[11px] font-medium">Warning: This issuance will reduce stock below the Minimum Level ({selectedItem.minStockLevel}) and flag item as <strong>low stock</strong>.</p>
                       </div>
                     )}
                     {currentAvailableStock <= 0 && modalMode === 'ISSUED_OUT' && (
                       <div className="bg-rose-50 border border-rose-200 text-rose-800 p-3 rounded-2xl flex items-start gap-2.5 mt-2">
                         <PackageX className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
                         <div>
-                          <p className="text-xs font-extrabold text-rose-900">No Quantity Stock Available</p>
+                          <p className="text-xs font-medium text-rose-900">No quantity stock available</p>
                           <p className="text-[11px] text-rose-700 mt-0.5">
                             Current available stock is <strong>0 {selectedItem.unitOfMeasure}</strong>. This item cannot be issued out until it is restocked.
                           </p>
@@ -699,7 +699,7 @@ export default function StockMovements({
 
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <label className="text-xs font-black uppercase text-[#64748B] tracking-wider">
+                    <label className="text-xs font-semibold text-[#6F675C]">
                       Quantity to {modalMode === 'ISSUED_OUT' ? 'Issue' : 'Restock'}
                     </label>
                     <input 
@@ -708,24 +708,24 @@ export default function StockMovements({
                       value={quantity}
                       onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value) || 0))}
                       required 
-                      className="w-full px-4 py-3 bg-[#F1F5F9] rounded-xl outline-none focus:ring-2 focus:ring-blue-400 border-2 border-transparent focus:bg-white transition-all font-bold" 
+                      className="w-full px-3 h-10 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors" 
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs font-black uppercase text-[#64748B] tracking-wider">Date</label>
+                    <label className="text-xs font-semibold text-[#6F675C]">Date</label>
                     <input 
                       type="date" 
                       value={movementDate}
                       onChange={(e) => setMovementDate(e.target.value)}
                       required 
-                      className="w-full px-4 py-3 bg-[#F1F5F9] rounded-xl outline-none focus:ring-2 focus:ring-blue-400 border-2 border-transparent focus:bg-white transition-all text-xs font-semibold" 
+                      className="w-full px-3 h-10 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors" 
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-black uppercase text-[#64748B] tracking-wider">
+                  <label className="text-xs font-semibold text-[#6F675C]">
                     {modalMode === 'ISSUED_OUT' ? 'Destination Site / Recipient Name' : 'Supplier / Source'}
                   </label>
                   <input 
@@ -734,38 +734,38 @@ export default function StockMovements({
                     value={recipient}
                     onChange={(e) => setRecipient(e.target.value)}
                     required
-                    className="w-full px-4 py-3 bg-[#F1F5F9] rounded-xl outline-none focus:ring-2 focus:ring-blue-400 border-2 border-transparent focus:bg-white transition-all text-sm" 
+                    className="w-full px-3 h-10 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors" 
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-black uppercase text-[#64748B] tracking-wider">Issued / Handled By</label>
+                  <label className="text-xs font-semibold text-[#6F675C]">Issued / handled by</label>
                   <input 
                     type="text" 
                     value={issuedBy}
                     onChange={(e) => setIssuedBy(e.target.value)}
                     required
                     placeholder="e.g. Storekeeper / Supervisor"
-                    className="w-full px-4 py-3 bg-[#F1F5F9] rounded-xl outline-none focus:ring-2 focus:ring-blue-400 border-2 border-transparent focus:bg-white transition-all text-sm" 
+                    className="w-full px-3 h-10 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors" 
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-black uppercase text-[#64748B] tracking-wider">Notes / Purpose</label>
+                  <label className="text-xs font-semibold text-[#6F675C]">Notes / purpose</label>
                   <textarea 
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="e.g. Material for concrete slab pouring"
-                    className="w-full px-4 py-3 bg-[#F1F5F9] rounded-xl outline-none focus:ring-2 focus:ring-blue-400 border-2 border-transparent focus:bg-white transition-all text-sm h-20" 
+                    className="w-full px-3 h-10 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors h-20" 
                   />
                 </div>
 
                 <div className="pt-4 flex gap-3">
-                  <button type="button" onClick={handleCloseModal} className="flex-1 py-3 border-2 border-[#E2E8F0] rounded-xl font-bold text-[#64748B] hover:bg-[#F8FAFC]">Cancel</button>
+                  <button type="button" onClick={handleCloseModal} className="flex-1 py-3 border-2 border-[#E7E5E4] rounded-xl font-medium text-[#6F675C] hover:bg-[#FAFAF9]">Cancel</button>
                   <button 
                     type="submit" 
                     className={cn(
-                      "flex-1 py-3 text-white rounded-xl font-bold shadow-lg transition-all",
+                      "flex-1 py-3 text-white rounded-xl font-medium shadow-lg transition-colors",
                       modalMode === 'ISSUED_OUT' ? "bg-amber-600 hover:bg-amber-700 shadow-amber-100" : "bg-emerald-600 hover:bg-emerald-700 shadow-emerald-100"
                     )}
                   >

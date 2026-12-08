@@ -33,3 +33,12 @@ export function formatPdfCurrency(amount: number | undefined | null): string {
 export function formatNumber(num: number) {
   return new Intl.NumberFormat('en-GH').format(num);
 }
+
+/**
+ * Turns stored enum values like 'LOW STOCK', 'IN_TRANSIT' or 'ADMIN' into sentence-case UI labels.
+ * Use for on-screen display only; exports and API payloads keep the raw value.
+ */
+export function formatLabel(value: string | null | undefined): string {
+  const text = String(value ?? '').replace(/_/g, ' ').trim().toLowerCase();
+  return text ? text[0].toUpperCase() + text.slice(1) : '';
+}

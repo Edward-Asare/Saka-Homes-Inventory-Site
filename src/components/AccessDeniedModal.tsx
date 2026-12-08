@@ -12,19 +12,18 @@ export default function AccessDeniedModal({ isOpen, onClose, actionName }: Acces
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-sm">
           <motion.div
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-100 p-6 overflow-hidden"
+            className="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-stone-100 p-6 overflow-hidden"
           >
             {/* Top decorative accent */}
-            <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-rose-500 via-amber-500 to-rose-600" />
 
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors"
+              className="absolute top-4 right-4 p-2 text-stone-400 hover:text-stone-600 rounded-full hover:bg-stone-100 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -35,37 +34,37 @@ export default function AccessDeniedModal({ isOpen, onClose, actionName }: Acces
               </div>
 
               <div className="space-y-1.5">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100/80 text-rose-800 text-[11px] font-extrabold uppercase tracking-wider">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100/80 text-rose-800 text-[11px] font-medium">
                   <Lock className="w-3 h-3" />
-                  <span>Access Denied</span>
+                  <span>Access denied</span>
                 </div>
-                <h3 className="text-xl font-heading font-extrabold text-[#1E1B4B]">
-                  Admin Authorization Required
+                <h3 className="text-xl font-heading font-medium text-[#1F1B16]">
+                  Admin authorization required
                 </h3>
-                <p className="text-slate-500 text-xs leading-relaxed max-w-xs mx-auto">
+                <p className="text-stone-500 text-xs leading-relaxed max-w-xs mx-auto">
                   {actionName 
                     ? `You do not have permission to ${actionName}. Guest accounts have read-only permissions across Saka Homes.`
                     : 'Your account is in Guest Mode (Read-Only). Modifying inventory, issuing stock, or creating orders requires Admin credentials.'}
                 </p>
               </div>
 
-              <div className="w-full bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 text-left text-xs space-y-2">
-                <div className="flex items-center justify-between font-bold text-slate-700">
+              <div className="w-full bg-stone-50 border border-stone-200/80 rounded-2xl p-3 text-left text-xs space-y-2">
+                <div className="flex items-center justify-between font-medium text-stone-700">
                   <span>Current Session Role:</span>
-                  <span className="px-2 py-0.5 bg-blue-100 text-blue-800 rounded text-[10px] uppercase font-black">
-                    GUEST (READ ONLY)
+                  <span className="px-2 py-0.5 bg-stone-100 text-stone-800 rounded text-xs font-semibold">
+                    Guest (read only)
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-500 leading-normal">
+                <p className="text-[11px] text-stone-500 leading-normal">
                   To perform administrative modifications, please log out and sign in with an administrator account.
                 </p>
               </div>
 
               <button
                 onClick={onClose}
-                className="w-full py-3 bg-[#1E1B4B] hover:bg-[#2B1A70] text-white rounded-xl text-xs font-bold shadow-md transition-all active:scale-[0.98]"
+                className="w-full py-3 bg-[#1F1B16] hover:bg-[#2B1A70] text-white rounded-xl text-xs font-medium shadow-md transition-colors active:scale-[0.98]"
               >
-                Acknowledge & Dismiss
+                Acknowledge & dismiss
               </button>
             </div>
           </motion.div>

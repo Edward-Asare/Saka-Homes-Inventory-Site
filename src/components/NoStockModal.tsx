@@ -22,21 +22,20 @@ export default function NoStockModal({
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm print:hidden">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-sm print:hidden">
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 16 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-100 p-6 overflow-hidden"
+            className="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-stone-100 p-6 overflow-hidden"
           >
             {/* Top decorative accent */}
-            <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-rose-500 via-amber-500 to-rose-600" />
 
             <button
               onClick={onClose}
               aria-label="Close"
-              className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors"
+              className="absolute top-4 right-4 p-2 text-stone-400 hover:text-stone-600 rounded-full hover:bg-stone-100 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -47,17 +46,17 @@ export default function NoStockModal({
               </div>
 
               <div className="space-y-1.5">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100/80 text-rose-800 text-[11px] font-extrabold uppercase tracking-wider">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100/80 text-rose-800 text-[11px] font-medium">
                   <AlertCircle className="w-3.5 h-3.5" />
                   <span>Out of Stock</span>
                 </div>
-                <h3 className="text-xl font-heading font-extrabold text-[#1E1B4B]">
-                  No Quantity Stock Available
+                <h3 className="text-xl font-heading font-medium text-[#1F1B16]">
+                  No quantity stock available
                 </h3>
-                <p className="text-slate-500 text-xs leading-relaxed max-w-xs mx-auto">
+                <p className="text-stone-500 text-xs leading-relaxed max-w-xs mx-auto">
                   {itemName ? (
                     <>
-                      You cannot issue out <strong className="text-slate-700">{itemName}</strong> because the current available stock is <strong className="text-rose-600 font-bold">0 {unitOfMeasure}</strong>.
+                      You cannot issue out <strong className="text-stone-700">{itemName}</strong> because the current available stock is <strong className="text-rose-600 font-medium">0 {unitOfMeasure}</strong>.
                     </>
                   ) : (
                     'You cannot issue out this material item because there is zero available quantity in stock.'
@@ -65,20 +64,20 @@ export default function NoStockModal({
                 </p>
               </div>
 
-              <div className="w-full bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 text-left text-xs space-y-2">
-                <div className="flex items-center justify-between font-bold text-slate-700">
+              <div className="w-full bg-stone-50 border border-stone-200/80 rounded-2xl p-3 text-left text-xs space-y-2">
+                <div className="flex items-center justify-between font-medium text-stone-700">
                   <span>Selected Material:</span>
-                  <span className="text-slate-900 font-semibold truncate max-w-[180px]">
+                  <span className="text-stone-900 font-semibold truncate max-w-[180px]">
                     {itemName || 'Selected Item'} {itemCode ? `(${itemCode})` : ''}
                   </span>
                 </div>
-                <div className="flex items-center justify-between font-bold text-slate-700">
+                <div className="flex items-center justify-between font-medium text-stone-700">
                   <span>Current Available Stock:</span>
-                  <span className="px-2 py-0.5 bg-rose-100 text-rose-800 rounded text-[11px] font-black">
+                  <span className="px-2 py-0.5 bg-rose-100 text-rose-800 rounded text-[11px] font-semibold">
                     0 {unitOfMeasure}
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-500 leading-normal pt-1 border-t border-slate-200/60">
+                <p className="text-[11px] text-stone-500 leading-normal pt-1 border-t border-stone-200/60">
                   To issue this material to construction sites, you must first log a stock replenishment or receive a purchase order delivery.
                 </p>
               </div>
@@ -87,7 +86,7 @@ export default function NoStockModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="w-full py-3 border-2 border-slate-200 hover:bg-slate-50 text-slate-700 rounded-xl text-xs font-bold transition-all active:scale-[0.98]"
+                  className="w-full py-3 border-2 border-stone-200 hover:bg-stone-50 text-stone-700 rounded-xl text-xs font-medium transition-colors active:scale-[0.98]"
                 >
                   Cancel
                 </button>
@@ -98,10 +97,10 @@ export default function NoStockModal({
                       onClose();
                       onRestock();
                     }}
-                    className="w-full py-3 bg-[#1E1B4B] hover:bg-purple-950 text-white rounded-xl text-xs font-bold shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-1.5"
+                    className="w-full py-3 bg-[#1F1B16] hover:bg-stone-950 text-white rounded-xl text-xs font-medium shadow-md transition-colors active:scale-[0.98] flex items-center justify-center gap-1.5"
                   >
                     <RefreshCw className="w-3.5 h-3.5 text-amber-300" />
-                    <span>Restock Now</span>
+                    <span>Restock now</span>
                   </button>
                 )}
               </div>

@@ -18,7 +18,7 @@ import {
 import { motion, AnimatePresence } from 'motion/react';
 import { PurchaseOrder, InventoryItem, UserRole, AppUser } from '../types';
 import { poService, inventoryService } from '../services/dataService';
-import { formatCurrency, cn } from '../lib/utils';
+import { formatCurrency, cn, formatLabel } from '../lib/utils';
 import { exportPurchaseOrdersPDF } from '../lib/pdfExport';
 import { format, startOfWeek, startOfMonth, startOfQuarter } from 'date-fns';
 
@@ -199,13 +199,13 @@ export default function PurchaseOrders({ searchQuery, userRole = 'ADMIN', curren
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Purchase Orders</h1>
-          <p className="text-[#64748B]">Tracker for material procurement and automatic store restocking.</p>
+          <h1 className="text-[28px] leading-tight font-medium text-stone-900">Purchase orders</h1>
+          <p className="text-[#6F675C]">Tracker for material procurement and automatic store restocking.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <button 
             onClick={handleExportCSV}
-            className="flex items-center gap-2 px-3.5 py-2 border border-slate-200 bg-white rounded-xl text-xs font-bold text-[#1E1B4B] hover:bg-[#FAF8F5] transition-all shadow-2xs"
+            className="flex items-center gap-2 px-3 py-2 border border-stone-200 bg-white rounded-xl text-xs font-medium text-[#1F1B16] hover:bg-[#FAF8F5] transition-colors shadow-2xs"
             title="Export CSV spreadsheet"
           >
             <FileDown className="w-4 h-4 text-[#E54818]" />
@@ -213,7 +213,7 @@ export default function PurchaseOrders({ searchQuery, userRole = 'ADMIN', curren
           </button>
           <button 
             onClick={handleExportPDF}
-            className="flex items-center gap-2 px-3.5 py-2 border border-purple-200 bg-purple-50/60 rounded-xl text-xs font-bold text-[#1E1B4B] hover:bg-purple-100/60 transition-all shadow-2xs"
+            className="flex items-center gap-2 px-3 py-2 border border-stone-200 bg-stone-50/60 rounded-xl text-xs font-medium text-[#1F1B16] hover:bg-stone-100/60 transition-colors shadow-2xs"
             title="Export formatted PDF table report"
           >
             <FileText className="w-4 h-4 text-[#2B1A70]" />
@@ -227,18 +227,18 @@ export default function PurchaseOrders({ searchQuery, userRole = 'ADMIN', curren
               }
               setIsModalOpen(true);
             }}
-            className="flex items-center gap-2 px-4 py-2 bg-[#E54818] text-white rounded-xl font-bold shadow-md shadow-orange-600/20 hover:bg-[#C83A0F] transition-all text-xs"
+            className="flex items-center gap-2 px-4 py-2 bg-[#E54818] text-white rounded-xl font-medium hover:bg-[#C83A0F] transition-colors text-xs"
           >
             <Plus className="w-4 h-4" />
-            <span>New Order</span>
+            <span>New order</span>
           </button>
         </div>
       </div>
 
       {/* Date Filter & Preset Bar */}
-      <div className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-2xs space-y-4">
+      <div className="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-xs font-bold text-[#1E1B4B]">
+          <div className="flex items-center gap-2 text-xs font-medium text-[#1F1B16]">
             <Filter className="w-4 h-4 text-[#E54818]" />
             <span>Date Scope Filter (Applies to Orders & CSV Export):</span>
           </div>
@@ -249,10 +249,10 @@ export default function PurchaseOrders({ searchQuery, userRole = 'ADMIN', curren
                 key={preset}
                 onClick={() => handlePresetChange(preset)}
                 className={cn(
-                  "px-3 py-1.5 rounded-xl text-xs font-bold transition-all",
+                  "px-3 py-1.5 rounded-xl text-xs font-medium transition-colors",
                   datePreset === preset
-                    ? "bg-[#1E1B4B] text-white shadow-xs"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900"
+                    ? "bg-[#1F1B16] text-white shadow-xs"
+                    : "bg-stone-100 text-stone-600 hover:bg-stone-200 hover:text-stone-900"
                 )}
               >
                 {preset === 'ALL' ? 'All Time' :
@@ -266,11 +266,11 @@ export default function PurchaseOrders({ searchQuery, userRole = 'ADMIN', curren
         </div>
 
         {/* Custom Date Pickers */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end pt-2 border-t border-slate-100">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end pt-2 border-t border-stone-100">
           <div className="space-y-1">
-            <label className="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider flex items-center gap-1">
+            <label className="text-xs font-medium text-stone-400 flex items-center gap-1">
               <CalendarIcon className="w-3 h-3 text-[#E54818]" />
-              From Order Date
+              From order date
             </label>
             <input 
               type="date" 
@@ -279,14 +279,14 @@ export default function PurchaseOrders({ searchQuery, userRole = 'ADMIN', curren
                 setStartDate(e.target.value);
                 setDatePreset('CUSTOM');
               }}
-              className="w-full px-3 py-2 bg-slate-100 rounded-xl outline-none focus:ring-2 focus:ring-[#E54818]/20 border border-transparent focus:bg-white text-xs font-bold text-[#1E1B4B] transition-all"
+              className="w-full px-3 py-2 bg-stone-100 rounded-xl outline-none focus:ring-2 focus:ring-[#E54818]/20 border border-transparent focus:bg-white text-xs font-medium text-[#1F1B16] transition-colors"
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider flex items-center gap-1">
+            <label className="text-xs font-medium text-stone-400 flex items-center gap-1">
               <CalendarIcon className="w-3 h-3 text-[#E54818]" />
-              To Order Date
+              To order date
             </label>
             <input 
               type="date" 
@@ -295,12 +295,12 @@ export default function PurchaseOrders({ searchQuery, userRole = 'ADMIN', curren
                 setEndDate(e.target.value);
                 setDatePreset('CUSTOM');
               }}
-              className="w-full px-3 py-2 bg-slate-100 rounded-xl outline-none focus:ring-2 focus:ring-[#E54818]/20 border border-transparent focus:bg-white text-xs font-bold text-[#1E1B4B] transition-all"
+              className="w-full px-3 py-2 bg-stone-100 rounded-xl outline-none focus:ring-2 focus:ring-[#E54818]/20 border border-transparent focus:bg-white text-xs font-medium text-[#1F1B16] transition-colors"
             />
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#1E1B4B] bg-amber-500/10 px-3 py-2 rounded-xl border border-amber-500/20 w-full text-center">
+            <span className="text-xs font-medium text-[#1F1B16] bg-amber-500/10 px-3 py-2 rounded-xl border border-amber-500/20 w-full text-center">
               Active Scope: {getDateLabel()} ({filteredPos.length} orders)
             </span>
           </div>
@@ -308,36 +308,36 @@ export default function PurchaseOrders({ searchQuery, userRole = 'ADMIN', curren
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded-3xl border-2 border-[#E2E8F0] shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border-2 border-[#E7E5E4] shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left min-w-[1200px]">
-            <thead className="bg-[#F8FAFC]">
+            <thead className="bg-[#FAFAF9]">
               <tr>
-                <th className="px-6 py-4 text-[10px] font-black text-[#64748B] uppercase tracking-[0.1em]">PO Number</th>
-                <th className="px-6 py-4 text-[10px] font-black text-[#64748B] uppercase tracking-[0.1em]">Item Details</th>
-                <th className="px-6 py-4 text-[10px] font-black text-[#64748B] uppercase tracking-[0.1em]">Supplier</th>
-                <th className="px-6 py-4 text-[10px] font-black text-[#64748B] uppercase tracking-[0.1em]">Qty</th>
-                <th className="px-6 py-4 text-[10px] font-black text-[#64748B] uppercase tracking-[0.1em]">Total Cost</th>
-                <th className="px-6 py-4 text-[10px] font-black text-[#64748B] uppercase tracking-[0.1em]">Dates</th>
-                <th className="px-6 py-4 text-[10px] font-black text-[#64748B] uppercase tracking-[0.1em]">Status</th>
-                <th className="px-6 py-4 text-[10px] font-black text-[#64748B] uppercase tracking-[0.1em]">Actions</th>
+                <th className="px-6 py-4 text-xs font-semibold text-[#6F675C] tracking-[0.1em]">PO number</th>
+                <th className="px-6 py-4 text-xs font-semibold text-[#6F675C] tracking-[0.1em]">Item details</th>
+                <th className="px-6 py-4 text-xs font-semibold text-[#6F675C] tracking-[0.1em]">Supplier</th>
+                <th className="px-6 py-4 text-xs font-semibold text-[#6F675C] tracking-[0.1em]">Qty</th>
+                <th className="px-6 py-4 text-xs font-semibold text-[#6F675C] tracking-[0.1em]">Total cost</th>
+                <th className="px-6 py-4 text-xs font-semibold text-[#6F675C] tracking-[0.1em]">Dates</th>
+                <th className="px-6 py-4 text-xs font-semibold text-[#6F675C] tracking-[0.1em]">Status</th>
+                <th className="px-6 py-4 text-xs font-semibold text-[#6F675C] tracking-[0.1em]">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E8F0]">
+            <tbody className="divide-y divide-[#E7E5E4]">
               {loading ? (
-                <tr><td colSpan={8} className="px-6 py-20 text-center animate-pulse">Loading orders...</td></tr>
+                <tr><td colSpan={8} className="px-6 py-20 text-center text-stone-500">Loading orders</td></tr>
               ) : filteredPos.length === 0 ? (
-                <tr><td colSpan={8} className="px-6 py-20 text-center text-[#94A3B8]">No purchase orders found.</td></tr>
+                <tr><td colSpan={8} className="px-6 py-20 text-center text-[#A8A29E]">No purchase orders found.</td></tr>
               ) : filteredPos.map((po) => (
-                <tr key={po.id} className="hover:bg-[#F8FAFC] transition-colors">
-                  <td className="px-6 py-5 font-mono text-xs font-bold text-blue-600">
+                <tr key={po.id} className="hover:bg-[#FAFAF9] transition-colors">
+                  <td className="px-6 py-5 font-mono text-xs font-medium text-stone-600">
                     <div className="flex flex-col gap-1">
                       <span>{po.poNumber}</span>
-                      <span className="text-[10px] font-sans font-medium text-slate-500">
-                        By: <strong className="text-slate-700">{po.createdBy || 'admin'}</strong>
+                      <span className="text-xs font-sans font-medium text-stone-500">
+                        By: <strong className="text-stone-700">{po.createdBy || 'admin'}</strong>
                       </span>
                       {po.inventoryUpdated && (
-                        <span className="inline-flex items-center gap-1 text-[9px] font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md w-max">
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md w-max">
                           <PackageCheck className="w-3 h-3" /> Restocked
                         </span>
                       )}
@@ -345,30 +345,30 @@ export default function PurchaseOrders({ searchQuery, userRole = 'ADMIN', curren
                   </td>
                   <td className="px-6 py-5">
                     <div className="flex flex-col">
-                      <span className="font-bold text-[#1E293B]">{po.itemName}</span>
-                      <span className="text-[10px] font-mono text-[#94A3B8]">{po.itemCode}</span>
+                      <span className="font-medium text-[#292524]">{po.itemName}</span>
+                      <span className="text-xs font-mono text-[#A8A29E]">{po.itemCode}</span>
                     </div>
                   </td>
                   <td className="px-6 py-5 font-medium">{po.supplier}</td>
-                  <td className="px-6 py-5 font-bold text-[#1E293B]">{po.qtyOrdered}</td>
-                  <td className="px-6 py-5 font-bold text-blue-600">{formatCurrency(po.totalCost)}</td>
+                  <td className="px-6 py-5 font-medium text-[#292524]">{po.qtyOrdered}</td>
+                  <td className="px-6 py-5 font-medium text-stone-600">{formatCurrency(po.totalCost)}</td>
                   <td className="px-6 py-5">
-                    <div className="flex flex-col text-[10px] gap-1">
-                      <span className="flex items-center gap-1 text-[#64748B]">
+                    <div className="flex flex-col text-xs gap-1">
+                      <span className="flex items-center gap-1 text-[#6F675C]">
                         <Clock className="w-3 h-3" /> Ordered: {po.orderDate}
                       </span>
-                      <span className="flex items-center gap-1 text-blue-600 font-bold">
+                      <span className="flex items-center gap-1 text-stone-600 font-medium">
                         <CheckCircle className="w-3 h-3" /> Exp: {po.expectedDate}
                       </span>
                     </div>
                   </td>
                   <td className="px-6 py-5">
                     <span className={cn(
-                      "px-3 py-1 rounded-full text-[10px] font-black tracking-widest uppercase",
+                      "px-3 py-1 rounded-full text-xs font-semibold",
                       po.status === 'COMPLETED' ? "bg-emerald-100 text-emerald-700" :
                       po.status === 'PENDING' ? "bg-amber-100 text-amber-700" : "bg-red-100 text-red-700"
                     )}>
-                      {po.status}
+                      {formatLabel(po.status)}
                     </span>
                   </td>
                   <td className="px-6 py-5">
@@ -383,10 +383,10 @@ export default function PurchaseOrders({ searchQuery, userRole = 'ADMIN', curren
                         }}
                         title={po.status === 'PENDING' ? "Mark as Completed (Syncs Inventory Stock)" : "Mark as Pending"}
                         className={cn(
-                          "px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5",
+                          "px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5",
                           po.status === 'PENDING' 
                             ? "bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm"
-                            : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                            : "bg-stone-100 text-stone-600 hover:bg-stone-200"
                         )}
                       >
                         <CheckCircle className="w-4 h-4" />
@@ -401,7 +401,7 @@ export default function PurchaseOrders({ searchQuery, userRole = 'ADMIN', curren
                           handleDeletePO(po.id);
                         }}
                         title="Delete Order"
-                        className="p-2 hover:bg-red-50 text-[#64748B] hover:text-red-600 rounded-lg transition-all"
+                        className="p-2 hover:bg-red-50 text-[#6F675C] hover:text-red-600 rounded-lg transition-colors"
                       >
                         <Trash2 className="w-5 h-5" />
                       </button>
@@ -428,33 +428,33 @@ export default function PurchaseOrders({ searchQuery, userRole = 'ADMIN', curren
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
+              className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
             >
-              <div className="p-8 border-b border-[#E2E8F0] flex items-center justify-between bg-[#F8FAFC]">
+              <div className="p-8 border-b border-[#E7E5E4] flex items-center justify-between bg-[#FAFAF9]">
                 <div>
-                  <h2 className="text-2xl font-bold">New Purchase Order</h2>
-                  <p className="text-xs text-[#64748B] mt-0.5">Orders will automatically sync stock levels to Inventory & Dashboard upon fulfillment.</p>
+                  <h2 className="text-2xl font-medium">New purchase order</h2>
+                  <p className="text-xs text-[#6F675C] mt-0.5">Orders will automatically sync stock levels to Inventory & Dashboard upon fulfillment.</p>
                 </div>
-                <button onClick={() => setIsModalOpen(false)} className="p-2 hover:bg-gray-200 rounded-full transition-colors">
+                <button onClick={() => setIsModalOpen(false)} className="p-2 hover:bg-stone-200 rounded-full transition-colors">
                   <X className="w-6 h-6" />
                 </button>
               </div>
               
               <form onSubmit={handleAddPO} className="p-8 overflow-y-auto space-y-6">
-                <div className="p-4 bg-blue-50 border border-blue-200 rounded-2xl flex items-start gap-3">
-                  <AlertCircle className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
-                  <div className="text-xs text-blue-800">
-                    <p className="font-bold">Automatic Inventory Synchronization</p>
-                    <p className="mt-0.5 text-blue-700">Select an existing inventory item below or enter custom item details. New purchase orders are created as <strong>PENDING</strong>. Marking a PO as COMPLETED later restocks inventory.</p>
+                <div className="p-4 bg-stone-50 border border-stone-200 rounded-2xl flex items-start gap-3">
+                  <AlertCircle className="w-5 h-5 text-stone-600 shrink-0 mt-0.5" />
+                  <div className="text-xs text-stone-800">
+                    <p className="font-medium">Automatic inventory synchronization</p>
+                    <p className="mt-0.5 text-stone-700">Select an existing inventory item below or enter custom item details. New purchase orders are created as <strong>pending</strong>. Marking a PO as COMPLETED later restocks inventory.</p>
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-black uppercase text-[#64748B] tracking-wider">Select Existing Inventory Item (Optional)</label>
+                  <label className="text-xs font-semibold text-[#6F675C]">Select existing inventory item (optional)</label>
                   <select 
                     value={selectedItemId}
                     onChange={(e) => handleSelectItem(e.target.value)}
-                    className="w-full px-4 py-3 bg-[#F1F5F9] rounded-xl outline-none focus:ring-2 focus:ring-blue-400 border-2 border-transparent focus:bg-white transition-all font-medium text-sm"
+                    className="w-full px-3 h-10 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors"
                   >
                     <option value="">-- Or enter new material details below --</option>
                     {inventoryItems.map((item) => (
@@ -467,42 +467,42 @@ export default function PurchaseOrders({ searchQuery, userRole = 'ADMIN', curren
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="text-xs font-black uppercase text-[#64748B] tracking-wider">PO Number</label>
-                    <input name="poNumber" required defaultValue={`PO-${new Date().getFullYear()}-${Math.floor(100 + Math.random() * 900)}`} className="w-full px-4 py-3 bg-[#F1F5F9] rounded-xl outline-none focus:ring-2 focus:ring-blue-400 border-2 border-transparent focus:bg-white transition-all font-mono font-bold" placeholder="e.g. PO-2026-001" />
+                    <label className="text-xs font-semibold text-[#6F675C]">PO number</label>
+                    <input name="poNumber" required defaultValue={`PO-${new Date().getFullYear()}-${Math.floor(100 + Math.random() * 900)}`} className="w-full px-3 h-10 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors font-mono" placeholder="e.g. PO-2026-001" />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-black uppercase text-[#64748B] tracking-wider">Item Code</label>
-                    <input name="itemCode" required value={itemCode} onChange={(e) => setItemCode(e.target.value)} className="w-full px-4 py-3 bg-[#F1F5F9] rounded-xl outline-none focus:ring-2 focus:ring-blue-400 border-2 border-transparent focus:bg-white transition-all font-mono" placeholder="e.g. SKH-001" />
+                    <label className="text-xs font-semibold text-[#6F675C]">Item code</label>
+                    <input name="itemCode" required value={itemCode} onChange={(e) => setItemCode(e.target.value)} className="w-full px-3 h-10 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors font-mono" placeholder="e.g. SKH-001" />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-black uppercase text-[#64748B] tracking-wider">Item Name</label>
-                    <input name="itemName" required value={itemName} onChange={(e) => setItemName(e.target.value)} className="w-full px-4 py-3 bg-[#F1F5F9] rounded-xl outline-none focus:ring-2 focus:ring-blue-400 border-2 border-transparent focus:bg-white transition-all font-bold" placeholder="e.g. Portland Cement" />
+                    <label className="text-xs font-semibold text-[#6F675C]">Item name</label>
+                    <input name="itemName" required value={itemName} onChange={(e) => setItemName(e.target.value)} className="w-full px-3 h-10 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors" placeholder="e.g. Portland Cement" />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-black uppercase text-[#64748B] tracking-wider">Supplier</label>
-                    <input name="supplier" required value={supplier} onChange={(e) => setSupplier(e.target.value)} className="w-full px-4 py-3 bg-[#F1F5F9] rounded-xl outline-none focus:ring-2 focus:ring-blue-400 border-2 border-transparent focus:bg-white transition-all" placeholder="e.g. RoofMaster Ltd" />
+                    <label className="text-xs font-semibold text-[#6F675C]">Supplier</label>
+                    <input name="supplier" required value={supplier} onChange={(e) => setSupplier(e.target.value)} className="w-full px-3 h-10 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors" placeholder="e.g. RoofMaster Ltd" />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-black uppercase text-[#64748B] tracking-wider">Qty Ordered</label>
-                    <input type="number" name="qtyOrdered" required className="w-full px-4 py-3 bg-[#F1F5F9] rounded-xl outline-none focus:ring-2 focus:ring-blue-400 border-2 border-transparent focus:bg-white transition-all font-bold" placeholder="e.g. 100" />
+                    <label className="text-xs font-semibold text-[#6F675C]">Qty ordered</label>
+                    <input type="number" name="qtyOrdered" required className="w-full px-3 h-10 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors" placeholder="e.g. 100" />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-black uppercase text-[#64748B] tracking-wider">Unit Cost (GHS)</label>
-                    <input type="number" step="0.01" name="unitCost" required value={unitCost} onChange={(e) => setUnitCost(e.target.value === '' ? '' : Number(e.target.value))} className="w-full px-4 py-3 bg-[#F1F5F9] rounded-xl outline-none focus:ring-2 focus:ring-blue-400 border-2 border-transparent focus:bg-white transition-all font-bold" placeholder="e.g. 45.00" />
+                    <label className="text-xs font-semibold text-[#6F675C]">Unit cost (GHS)</label>
+                    <input type="number" step="0.01" name="unitCost" required value={unitCost} onChange={(e) => setUnitCost(e.target.value === '' ? '' : Number(e.target.value))} className="w-full px-3 h-10 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors" placeholder="e.g. 45.00" />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-black uppercase text-[#64748B] tracking-wider">Order Date</label>
-                    <input type="date" name="orderDate" required defaultValue={new Date().toISOString().split('T')[0]} className="w-full px-4 py-3 bg-[#F1F5F9] rounded-xl outline-none focus:ring-2 focus:ring-blue-400 border-2 border-transparent focus:bg-white transition-all" />
+                    <label className="text-xs font-semibold text-[#6F675C]">Order date</label>
+                    <input type="date" name="orderDate" required defaultValue={new Date().toISOString().split('T')[0]} className="w-full px-3 h-10 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors" />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-black uppercase text-[#64748B] tracking-wider">Expected Date</label>
-                    <input type="date" name="expectedDate" required defaultValue={new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]} className="w-full px-4 py-3 bg-[#F1F5F9] rounded-xl outline-none focus:ring-2 focus:ring-blue-400 border-2 border-transparent focus:bg-white transition-all" />
+                    <label className="text-xs font-semibold text-[#6F675C]">Expected date</label>
+                    <input type="date" name="expectedDate" required defaultValue={new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]} className="w-full px-3 h-10 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors" />
                   </div>
                 </div>
                 
                 <div className="pt-6 flex gap-4">
-                  <button type="button" onClick={() => setIsModalOpen(false)} className="flex-1 px-6 py-4 border-2 border-[#E2E8F0] rounded-2xl font-bold text-[#64748B] hover:bg-[#F8FAFC]">Cancel</button>
-                  <button type="submit" className="flex-1 px-6 py-4 bg-blue-600 text-white rounded-2xl font-bold shadow-lg shadow-blue-100 hover:bg-blue-700 transition-all">
+                  <button type="button" onClick={() => setIsModalOpen(false)} className="flex-1 px-6 py-4 border-2 border-[#E7E5E4] rounded-2xl font-medium text-[#6F675C] hover:bg-[#FAFAF9]">Cancel</button>
+                  <button type="submit" className="flex-1 h-10 px-4 bg-[#E54818] text-white rounded-lg text-sm font-medium hover:bg-[#C83A0F] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed transition-[background-color,transform]">
                     Create PO
                   </button>
                 </div>

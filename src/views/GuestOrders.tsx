@@ -8,7 +8,6 @@ import {
 } from 'lucide-react';
 import { InventoryItem, AppUser, UserRole } from '../types';
 import { inventoryService, authService } from '../services/dataService';
-import SakaHomesLogo from '../components/SakaHomesLogo';
 
 interface GuestOrdersProps {
   currentUser?: AppUser | null;
@@ -233,36 +232,22 @@ export default function GuestOrders({ currentUser, userRole, searchQuery = '', o
 
   return (
     <div className="space-y-8 pb-12">
-      {/* Header Banner */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-[#1E1B4B] via-[#2B1A70] to-[#120B29] rounded-3xl p-8 text-white shadow-xl shadow-purple-950/10 border border-purple-900/50">
-        <div className="absolute top-0 right-0 -mt-8 -mr-8 w-64 h-64 bg-[#E54818]/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-1/3 -mb-8 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
-        
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-3">
-            <div className="bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-2xl border border-white/20 inline-block">
-              <SakaHomesLogo variant="white" size="md" />
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-heading font-extrabold tracking-tight text-white">
-              Material Orders & Requisition
-            </h1>
-            <p className="text-purple-200/80 text-xs sm:text-sm max-w-xl">
-              Quickly issue out material requests and required quantities directly to your warehouse manager via WhatsApp.
-            </p>
-          </div>
-        </div>
+      {/* Page title */}
+      <div className="space-y-1">
+        <h1 className="text-[28px] leading-tight font-medium text-stone-900">Material orders</h1>
+        <p className="text-sm text-stone-500 max-w-xl">Request materials from the warehouse manager. Each order opens as a WhatsApp message you can send.</p>
       </div>
 
       {/* Main Form: Order Builder */}
-      <div className="max-w-4xl mx-auto bg-white rounded-3xl p-7 md:p-8 border border-slate-200/80 shadow-xs space-y-6">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+      <div className="max-w-4xl mx-auto bg-white rounded-2xl p-7 md:p-8 border border-stone-200/80 shadow-xs space-y-6">
+          <div className="flex items-center justify-between border-b border-stone-100 pb-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-orange-50 text-[#E54818] flex items-center justify-center font-bold">
+              <div className="w-10 h-10 rounded-2xl bg-orange-50 text-[#E54818] flex items-center justify-center font-medium">
                 <ShoppingBag className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-lg font-heading font-black text-slate-900">New Material Order</h2>
-                <p className="text-xs text-slate-500">Fill in the item and quantity to generate the WhatsApp dispatch message</p>
+                <h2 className="text-lg font-heading font-semibold text-stone-900">New material order</h2>
+                <p className="text-xs text-stone-500">Fill in the item and quantity to generate the WhatsApp dispatch message</p>
               </div>
             </div>
           </div>
@@ -275,11 +260,11 @@ export default function GuestOrders({ currentUser, userRole, searchQuery = '', o
           )}
 
           {submitSuccess && (
-            <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center gap-3 text-emerald-800 text-xs font-bold">
+            <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center gap-3 text-emerald-800 text-xs font-medium">
               <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
               <div>
-                <p>WhatsApp dispatch initiated!</p>
-                <p className="text-[11px] font-normal text-emerald-700">Opening WhatsApp to send order to {managerPhoneDisplay}...</p>
+                <p>Order sent to WhatsApp</p>
+                <p className="text-[11px] font-normal text-emerald-700">Opening WhatsApp to send it to {managerPhoneDisplay}</p>
               </div>
             </div>
           )}
@@ -287,16 +272,16 @@ export default function GuestOrders({ currentUser, userRole, searchQuery = '', o
           <form onSubmit={handleSubmitOrder} className="space-y-5">
             {/* Item Selection */}
             <div className="space-y-2">
-              <label className="text-xs font-extrabold uppercase text-[#1E1B4B] tracking-wider flex items-center justify-between">
-                <span>Select Material Item</span>
-                <span className="text-[11px] font-normal text-slate-400">From catalog or custom</span>
+              <label className="text-xs font-medium text-[#1F1B16] flex items-center justify-between">
+                <span>Select material item</span>
+                <span className="text-[11px] font-normal text-stone-400">From catalog or custom</span>
               </label>
               <select
                 value={selectedItemId}
                 onChange={handleItemSelect}
-                className="w-full px-4 py-3 bg-[#F1F5F9] rounded-xl outline-none focus:ring-2 focus:ring-[#E54818] border-2 border-transparent focus:bg-white transition-all text-xs font-bold text-slate-900"
+                className="w-full px-3 h-10 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors"
               >
-                <option value="">-- Choose from inventory catalog --</option>
+                <option value="">Choose from inventory</option>
                 {items.map((item) => {
                   const currStock = item.currentStock !== undefined ? item.currentStock : item.reorderQty;
                   return (
@@ -305,15 +290,15 @@ export default function GuestOrders({ currentUser, userRole, searchQuery = '', o
                     </option>
                   );
                 })}
-                <option value="CUSTOM">➕ Other / Custom Material (Type manually)</option>
+                <option value="CUSTOM">Other material (type it in)</option>
               </select>
             </div>
 
             {/* Custom Item Name (if selected or empty) */}
             {(selectedItemId === 'CUSTOM' || !selectedItemId) && (
               <div className="space-y-2">
-                <label className="text-xs font-extrabold uppercase text-[#1E1B4B] tracking-wider">
-                  Material / Item Name
+                <label className="text-xs font-medium text-[#1F1B16]">
+                  Material / item name
                 </label>
                 <input
                   type="text"
@@ -321,7 +306,7 @@ export default function GuestOrders({ currentUser, userRole, searchQuery = '', o
                   value={customItemName}
                   onChange={(e) => setCustomItemName(e.target.value)}
                   placeholder="e.g. Portland Cement 42.5R, High Tensile Iron Rods 16mm"
-                  className="w-full px-4 py-3 bg-[#F1F5F9] rounded-xl outline-none focus:ring-2 focus:ring-[#E54818] border-2 border-transparent focus:bg-white transition-all text-xs font-bold text-slate-900"
+                  className="w-full px-3 h-10 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors"
                 />
               </div>
             )}
@@ -329,8 +314,8 @@ export default function GuestOrders({ currentUser, userRole, searchQuery = '', o
             {/* Quantity and Unit of Measure */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label className="text-xs font-extrabold uppercase text-[#1E1B4B] tracking-wider">
-                  Quantity Needed *
+                <label className="text-xs font-medium text-[#1F1B16]">
+                  Quantity needed *
                 </label>
                 <input
                   type="number"
@@ -340,20 +325,20 @@ export default function GuestOrders({ currentUser, userRole, searchQuery = '', o
                   value={quantity}
                   onChange={(e) => setQuantity(e.target.value === '' ? '' : Number(e.target.value))}
                   placeholder="e.g. 50"
-                  className="w-full px-4 py-3 bg-[#F1F5F9] rounded-xl outline-none focus:ring-2 focus:ring-[#E54818] border-2 border-transparent focus:bg-white transition-all text-sm font-black text-slate-900"
+                  className="w-full px-3 h-10 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-extrabold uppercase text-[#1E1B4B] tracking-wider">
-                  Unit of Measure
+                <label className="text-xs font-medium text-[#1F1B16]">
+                  Unit of measure
                 </label>
                 <input
                   type="text"
                   value={unitOfMeasure}
                   onChange={(e) => setUnitOfMeasure(e.target.value)}
                   placeholder="e.g. Bags, Tonnes, Pieces, Trips"
-                  className="w-full px-4 py-3 bg-[#F1F5F9] rounded-xl outline-none focus:ring-2 focus:ring-[#E54818] border-2 border-transparent focus:bg-white transition-all text-xs font-bold text-slate-900"
+                  className="w-full px-3 h-10 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors"
                 />
               </div>
             </div>
@@ -361,46 +346,46 @@ export default function GuestOrders({ currentUser, userRole, searchQuery = '', o
             {/* Site Location & Priority */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label className="text-xs font-extrabold uppercase text-[#1E1B4B] tracking-wider">
-                  Site / Delivery Location
+                <label className="text-xs font-medium text-[#1F1B16]">
+                  Site / delivery location
                 </label>
                 <input
                   type="text"
                   value={siteLocation}
                   onChange={(e) => setSiteLocation(e.target.value)}
                   placeholder="e.g. Airport Hills Project - Block B"
-                  className="w-full px-4 py-3 bg-[#F1F5F9] rounded-xl outline-none focus:ring-2 focus:ring-[#E54818] border-2 border-transparent focus:bg-white transition-all text-xs font-medium text-slate-900"
+                  className="w-full px-3 h-10 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-extrabold uppercase text-[#1E1B4B] tracking-wider">
-                  Order Urgency
+                <label className="text-xs font-medium text-[#1F1B16]">
+                  Order urgency
                 </label>
                 <select
                   value={priority}
                   onChange={(e) => setPriority(e.target.value as any)}
-                  className="w-full px-4 py-3 bg-[#F1F5F9] rounded-xl outline-none focus:ring-2 focus:ring-[#E54818] border-2 border-transparent focus:bg-white transition-all text-xs font-bold text-slate-900"
+                  className="w-full px-3 h-10 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors"
                 >
-                  <option value="NORMAL">Standard Delivery</option>
-                  <option value="HIGH">High Urgency</option>
-                  <option value="CRITICAL">🚨 Critical / Emergency Needed Today</option>
+                  <option value="NORMAL">Standard delivery</option>
+                  <option value="HIGH">High urgency</option>
+                  <option value="CRITICAL">Critical, needed today</option>
                 </select>
               </div>
             </div>
 
             {/* Additional Notes */}
             <div className="space-y-2">
-              <label className="text-xs font-extrabold uppercase text-[#1E1B4B] tracking-wider flex items-center justify-between">
-                <span>Additional Notes / Purpose</span>
-                <span className="text-[11px] font-normal text-slate-400">(Optional)</span>
+              <label className="text-xs font-medium text-[#1F1B16] flex items-center justify-between">
+                <span>Additional notes / purpose</span>
+                <span className="text-[11px] font-normal text-stone-400">(Optional)</span>
               </label>
               <textarea
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="e.g. Needed for concrete slab pouring tomorrow at 8:00 AM. Please confirm dispatch timing."
                 rows={3}
-                className="w-full px-4 py-3 bg-[#F1F5F9] rounded-xl outline-none focus:ring-2 focus:ring-[#E54818] border-2 border-transparent focus:bg-white transition-all text-xs text-slate-900"
+                className="w-full px-3 h-10 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors"
               />
             </div>
 
@@ -409,9 +394,9 @@ export default function GuestOrders({ currentUser, userRole, searchQuery = '', o
               <button
                 type="submit"
                 disabled={!contactConfigured}
-                className="w-full py-4 bg-[#25D366] hover:bg-[#1EBE5D] text-white rounded-2xl font-heading font-black text-sm shadow-lg shadow-emerald-500/20 active:scale-[0.99] transition-all flex items-center justify-center gap-3 group cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full py-4 bg-[#25D366] hover:bg-[#1EBE5D] text-white rounded-2xl font-heading font-semibold text-sm shadow-lg active:scale-[0.99] transition-colors flex items-center justify-center gap-3 group cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                <MessageSquare className="w-5 h-5 text-white transition-transform group-hover:scale-110" />
+                <MessageSquare className="w-5 h-5 text-white transition-transform" />
                 <span>Send Order via WhatsApp to Manager{managerPhoneDisplay ? ` (${managerPhoneDisplay})` : ''}</span>
                 <ExternalLink className="w-4 h-4 opacity-80" />
               </button>

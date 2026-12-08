@@ -35,54 +35,53 @@ export default function InactivityTimeoutModal({
       {isOpen && (
         <div 
           id="inactivity-modal-overlay"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/70 backdrop-blur-md"
         >
           <motion.div
             id="inactivity-modal-card"
             initial={{ opacity: 0, scale: 0.92, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.92, y: 20 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 220 }}
-            className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200/80 p-6 sm:p-7 overflow-hidden text-center"
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-stone-200/80 p-6 sm:p-7 overflow-hidden text-center"
           >
             {/* Top decorative amber/orange accent */}
-            <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-amber-500 via-[#E54818] to-rose-500" />
 
             <div className="flex flex-col items-center space-y-4 pt-2">
               {/* Pulsing Clock / Security Shield Badge */}
               <div className="relative">
                 <div className="w-16 h-16 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 shadow-inner">
-                  <Clock className="w-8 h-8 animate-pulse text-[#E54818]" />
+                  <Clock className="w-8 h-8 text-[#E54818]" strokeWidth={1.5} />
                 </div>
-                <div className="absolute -bottom-1 -right-1 p-1 bg-white rounded-full shadow-sm border border-slate-100">
+                <div className="absolute -bottom-1 -right-1 p-1 bg-white rounded-full shadow-sm border border-stone-100">
                   <ShieldAlert className="w-4 h-4 text-amber-500" />
                 </div>
               </div>
 
               {/* Title and Descriptions */}
               <div className="space-y-1.5">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100/80 text-amber-900 text-[11px] font-extrabold uppercase tracking-wider">
-                  <span>Session Expiring Soon</span>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100/80 text-amber-900 text-[11px] font-medium">
+                  <span>Session expiring soon</span>
                 </div>
-                <h3 className="text-xl font-heading font-extrabold text-[#1E1B4B]">
+                <h3 className="text-xl font-heading font-medium text-[#1F1B16]">
                   Are You Still There?
                 </h3>
-                <p className="text-slate-500 text-xs leading-relaxed max-w-xs mx-auto">
+                <p className="text-stone-500 text-xs leading-relaxed max-w-xs mx-auto">
                   You have been inactive for a while. To protect warehouse inventory data and security, you will be automatically logged out in:
                 </p>
               </div>
 
               {/* Countdown Digital Timer Block */}
-              <div className="w-full bg-slate-50 border border-amber-200/60 rounded-2xl p-4 flex flex-col items-center justify-center space-y-1 shadow-inner">
+              <div className="w-full bg-stone-50 border border-amber-200/60 rounded-2xl p-4 flex flex-col items-center justify-center space-y-1 shadow-inner">
                 <div className="flex items-baseline gap-1.5">
-                  <span className="text-4xl font-extrabold font-mono text-[#E54818] tracking-tight">
+                  <span className="text-4xl font-medium font-mono text-[#E54818] tracking-tight">
                     {String(Math.floor(remainingSeconds / 60)).padStart(2, '0')}:
                     {String(remainingSeconds % 60).padStart(2, '0')}
                   </span>
-                  <span className="text-xs font-bold text-slate-400 uppercase">seconds</span>
+                  <span className="text-xs font-medium text-stone-400">seconds</span>
                 </div>
-                <p className="text-[11px] text-slate-400">
-                  Press <kbd className="px-1.5 py-0.5 bg-slate-200 text-slate-700 rounded font-mono text-[10px] font-bold">Enter</kbd> to keep your session active
+                <p className="text-[11px] text-stone-400">
+                  Press <kbd className="px-1.5 py-0.5 bg-stone-200 text-stone-700 rounded font-mono text-xs font-medium">Enter</kbd> to keep your session active
                 </p>
               </div>
 
@@ -92,20 +91,20 @@ export default function InactivityTimeoutModal({
                   id="inactivity-btn-stay"
                   type="button"
                   onClick={onStayLoggedIn}
-                  className="w-full py-3.5 px-4 bg-[#E54818] hover:bg-[#C83A0F] text-white rounded-xl text-xs font-bold shadow-md shadow-orange-600/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+                  className="w-full py-3 px-4 bg-[#E54818] hover:bg-[#C83A0F] text-white rounded-xl text-xs font-medium active:scale-[0.98] transition-colors flex items-center justify-center gap-2"
                 >
                   <RefreshCw className="w-4 h-4" />
-                  <span>Stay Signed In</span>
+                  <span>Stay signed in</span>
                 </button>
 
                 <button
                   id="inactivity-btn-logout"
                   type="button"
                   onClick={onLogout}
-                  className="w-full py-3.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+                  className="w-full py-3 px-4 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl text-xs font-medium active:scale-[0.98] transition-colors flex items-center justify-center gap-2"
                 >
-                  <LogOut className="w-4 h-4 text-slate-500" />
-                  <span>Sign Out Now</span>
+                  <LogOut className="w-4 h-4 text-stone-500" />
+                  <span>Sign out now</span>
                 </button>
               </div>
             </div>
