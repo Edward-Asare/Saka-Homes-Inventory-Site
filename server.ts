@@ -169,6 +169,17 @@ async function startServer() {
     message: { error: "Too many login attempts. Please try again after 15 minutes." }
   });
 
+  // Separate budget for password changes so they don't consume login attempts
+  // for everyone behind the same IP (e.g. an office NAT).
+  const passwordChangeLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 10,
+    standardHeaders: true,
+    legacyHeaders: false,
+    keyGenerator: getSecureClientIp,
+    message: { error: "Too many password change attempts. Please try again after 15 minutes." }
+  });
+
   // Health check is registered before rate limiters so probes are not throttled.
   app.get("/api/health", (_req, res) => {
     res.json({
@@ -179,8 +190,8 @@ async function startServer() {
 
   app.use("/api/auth/login", authLimiter);
   app.use("/api/auth/supabase-sync", authLimiter);
-  app.use("/api/auth/change-password", authLimiter);
-  app.use("/api/auth/logout", authLimiter);
+  app.use("/api/auth/change-password", passwordChangeLimiter);
+  // Logout is authenticated and harmless to repeat; the general API limiter covers it.
   app.use("/api", generalApiLimiter);
 
   // Mount Hardened API Routes

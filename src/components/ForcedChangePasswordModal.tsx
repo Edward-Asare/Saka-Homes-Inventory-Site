@@ -20,7 +20,7 @@ export default function ForcedChangePasswordModal({ user, onPasswordChanged, onL
   const [loading, setLoading] = useState(false);
 
   // Password strength checks
-  const hasMinLength = newPassword.length >= 8;
+  const hasMinLength = newPassword.length >= 12;
   const hasLetter = /[A-Za-z]/.test(newPassword);
   const hasNumber = /\d/.test(newPassword);
   const passwordsMatch = newPassword === confirmPassword && confirmPassword.length > 0;
@@ -29,7 +29,7 @@ export default function ForcedChangePasswordModal({ user, onPasswordChanged, onL
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!isFormValid) {
-      if (!hasMinLength) setError('Password must be at least 8 characters long.');
+      if (!hasMinLength) setError('Password must be at least 12 characters long.');
       else if (!hasLetter) setError('Password must contain at least one letter.');
       else if (!hasNumber) setError('Password must contain at least one number.');
       else if (!passwordsMatch) setError('Passwords do not match.');
@@ -93,7 +93,7 @@ export default function ForcedChangePasswordModal({ user, onPasswordChanged, onL
                   setNewPassword(e.target.value);
                   if (error) setError(null);
                 }}
-                placeholder="Enter new password (min 8 chars, 1 letter, 1 number)"
+                placeholder="Enter new password (min 12 chars, 1 letter, 1 number)"
                 className="w-full pl-4 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-[#1E1B4B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E54818]"
               />
               <button
@@ -150,7 +150,7 @@ export default function ForcedChangePasswordModal({ user, onPasswordChanged, onL
             <div className="space-y-1.5 font-medium">
               <div className={cn("flex items-center gap-2 transition-colors", hasMinLength ? "text-emerald-700 font-bold" : "text-slate-400")}>
                 <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                <span>At least 8 characters long</span>
+                <span>At least 12 characters long</span>
               </div>
               <div className={cn("flex items-center gap-2 transition-colors", hasLetter ? "text-emerald-700 font-bold" : "text-slate-400")}>
                 <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />

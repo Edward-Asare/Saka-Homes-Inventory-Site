@@ -434,41 +434,6 @@ router.get('/contact', requireAuth, async (_req: Request, res: Response) => {
   res.json(contact);
 });
 
-// POST /api/auth/logout - Revoke the current JWT by incrementing token_version
-router.post('/auth/logout', requireAuth, async (req: Request, res: Response) => {
-  const clientIp = getClientIp(req);
-  try {
-    await pool.query(
-      'UPDATE users SET token_version = token_version + 1, updated_at = CURRENT_TIMESTAMP WHERE id = $1',
-      [req.user!.id]
-    );
-    await recordSecurityAudit(pool, 'LOGOUT', {
-      actorId: req.user!.id,
-      actorUsername: req.user!.username,
-      details: 'Session revoked (token_version incremented)',
-      ipAddress: clientIp
-    });
-    res.json({ success: true });
-  } catch (error: any) {
-    console.error('Logout error:', error);
-    res.status(500).json({ error: 'Failed to end session.' });
-  }
-});
-
-// POST /api/auth/activity - Heartbeat from real user interaction (not GET polling)
-router.post('/auth/activity', requireAuth, async (_req: Request, res: Response) => {
-  res.json({ success: true });
-});
-
-// GET /api/contact - Manager WhatsApp number from environment (no hardcoded credentials)
-router.get('/contact', requireAuth, async (_req: Request, res: Response) => {
-  const contact = parseManagerWhatsAppContact();
-  if (!contact) {
-    return res.status(404).json({ error: 'Manager contact is not configured.' });
-  }
-  res.json(contact);
-});
-
 // ==================== USER MANAGEMENT (ADMIN ONLY) ====================
 
 // GET /api/users - List users (ADMIN only)

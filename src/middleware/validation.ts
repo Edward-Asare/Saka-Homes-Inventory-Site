@@ -79,8 +79,10 @@ export const changePasswordSchema = z.object({
   currentPassword: z.string().max(255).optional(),
   newPassword: z
     .string()
-    .min(8, 'Password must be at least 8 characters long')
+    .min(12, 'Password must be at least 12 characters long')
     .max(128, 'Password must not exceed 128 characters')
+    // bcrypt ignores everything past 72 bytes, so longer (e.g. multi-byte) passwords would be silently truncated.
+    .refine(v => Buffer.byteLength(v, 'utf8') <= 72, 'Password must not exceed 72 bytes')
     .regex(/[A-Za-z]/, 'Password must contain at least one letter')
     .regex(/\d/, 'Password must contain at least one number')
 });
