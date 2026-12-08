@@ -50,7 +50,8 @@ export default function App() {
   const [appUser, setAppUser] = useState<AppUser | null>(null);
   const [loading, setLoading] = useState(true);
   const [activeView, setActiveView] = useState<View>('dashboard');
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  // Open by default on desktop; on phones and tablets the sidebar is an overlay, so start closed
+  const [sidebarOpen, setSidebarOpen] = useState(() => typeof window === 'undefined' || window.innerWidth >= 1024);
   const [searchQuery, setSearchQuery] = useState('');
   const [shouldOpenAddModal, setShouldOpenAddModal] = useState(false);
   const [selectedIssueItemId, setSelectedIssueItemId] = useState<string | null>(null);
@@ -174,6 +175,8 @@ export default function App() {
 
   const handleNavigate = (view: View) => {
     setActiveView(view);
+    // The sidebar overlays the page below the lg breakpoint: close it after picking a view
+    if (window.innerWidth < 1024) setSidebarOpen(false);
     if (view !== 'stock-movements') {
       setSelectedIssueItemId(null);
     }
@@ -346,7 +349,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded text-stone-400 hover:text-stone-700 transition-colors"
+                      className="absolute right-1 top-1/2 -translate-y-1/2 p-2 rounded-md text-stone-400 hover:text-stone-700 transition-colors"
                       title={showPassword ? "Hide password" : "Show password"}
                       aria-label={showPassword ? "Hide password" : "Show password"}
                     >
@@ -416,17 +419,6 @@ export default function App() {
 
   return (
     <div className="flex h-screen w-full overflow-hidden bg-[#FAF8F5] text-stone-900 font-sans antialiased">
-      {/* Mobile menu button */}
-      {!sidebarOpen && (
-        <button
-          onClick={() => setSidebarOpen(true)}
-          aria-label="Open menu"
-          className="lg:hidden fixed bottom-6 right-6 z-50 w-12 h-12 bg-[#15131D] text-white rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.18)] flex items-center justify-center active:scale-[0.97] transition-transform"
-        >
-          <Menu className="w-5 h-5" strokeWidth={1.5} />
-        </button>
-      )}
-
       {/* Sidebar */}
       <AnimatePresence>
         {sidebarOpen && (

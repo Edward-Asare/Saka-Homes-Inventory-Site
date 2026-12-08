@@ -133,7 +133,7 @@ export default function Dashboard({ searchQuery, setActiveView, userRole = 'ADMI
             </div>
             <button
               onClick={() => setActiveView('categories')}
-              className="shrink-0 inline-flex items-center gap-1 text-[13px] text-stone-600 hover:text-stone-900 transition-colors"
+              className="shrink-0 inline-flex items-center gap-1 h-8 -my-1.5 px-2 -mx-2 rounded-md text-[13px] text-stone-600 hover:text-stone-900 hover:bg-stone-900/[0.04] transition-colors"
             >
               <span>Categories</span>
               <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />

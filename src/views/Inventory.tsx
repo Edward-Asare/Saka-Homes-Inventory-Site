@@ -268,12 +268,12 @@ export default function Inventory({ searchQuery, forceOpenModal, onModalClose, o
   };
 
   const getDateLabel = () => {
-    if (!startDate && !endDate) return 'All Time';
+    if (!startDate && !endDate) return 'All time';
     if (startDate === endDate && startDate) return `Date: ${startDate}`;
     if (startDate && endDate) return `Period: ${startDate} to ${endDate}`;
     if (startDate) return `From: ${startDate}`;
     if (endDate) return `Up to: ${endDate}`;
-    return 'All Time';
+    return 'All time';
   };
 
   const handleExport = () => {
@@ -302,23 +302,23 @@ export default function Inventory({ searchQuery, forceOpenModal, onModalClose, o
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-[28px] leading-tight font-medium text-stone-900">Inventory</h1>
-          <p className="text-[#6F675C]">Manage and track all materials for current and future projects.</p>
+          <p className="text-[#6F675C]">Manage and track all materials for current and future projects</p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <button 
             onClick={handleExport}
-            className="flex items-center gap-2 px-3 py-2 border border-stone-200 bg-white rounded-xl text-xs font-medium text-[#1F1B16] hover:bg-[#FAF8F5] transition-colors shadow-2xs"
+            className="h-9 flex items-center gap-2 px-3 border border-stone-900/[0.10] bg-white rounded-lg text-[13px] text-stone-700 hover:bg-stone-50 transition-colors"
             title="Export as CSV spreadsheet"
           >
-            <FileDown className="w-4 h-4 text-[#E54818]" />
+            <FileDown className="w-4 h-4 text-stone-500" strokeWidth={1.5} />
             <span>Export CSV</span>
           </button>
           <button 
             onClick={handleExportPDF}
-            className="flex items-center gap-2 px-3 py-2 border border-stone-200 bg-stone-50/60 rounded-xl text-xs font-medium text-[#1F1B16] hover:bg-stone-100/60 transition-colors shadow-2xs"
+            className="h-9 flex items-center gap-2 px-3 border border-stone-900/[0.10] bg-white rounded-lg text-[13px] text-stone-700 hover:bg-stone-50 transition-colors"
             title="Export formatted PDF table report"
           >
-            <FileText className="w-4 h-4 text-[#2B1A70]" />
+            <FileText className="w-4 h-4 text-stone-500" strokeWidth={1.5} />
             <span>Export PDF</span>
           </button>
           <button 
@@ -329,7 +329,7 @@ export default function Inventory({ searchQuery, forceOpenModal, onModalClose, o
               }
               handleOpenAddModal();
             }}
-            className="flex items-center gap-2 px-4 py-2 bg-[#E54818] text-white rounded-xl font-medium hover:bg-[#C83A0F] transition-colors text-xs"
+            className="h-9 flex items-center gap-2 px-4 bg-[#E54818] text-white rounded-lg text-[13px] font-medium hover:bg-[#C83A0F] active:scale-[0.98] transition-[background-color,transform]"
           >
             <Plus className="w-4 h-4" />
             Add item
@@ -341,8 +341,9 @@ export default function Inventory({ searchQuery, forceOpenModal, onModalClose, o
       <div className="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-xs font-medium text-[#1F1B16]">
-            <Filter className="w-4 h-4 text-[#E54818]" />
-            <span>Date Scope Filter (Applies to Items & CSV Export):</span>
+            <Filter className="w-4 h-4 text-stone-400" strokeWidth={1.5} />
+            <span>Date range</span>
+            <span className="text-stone-500">· also applies to exports</span>
           </div>
           {/* Quick Date Presets */}
           <div className="flex flex-wrap items-center gap-2">
@@ -351,17 +352,17 @@ export default function Inventory({ searchQuery, forceOpenModal, onModalClose, o
                 key={preset}
                 onClick={() => handlePresetChange(preset)}
                 className={cn(
-                  "px-3 py-1.5 rounded-xl text-xs font-medium transition-colors",
+                  "h-8 px-3 rounded-lg text-[13px] transition-colors",
                   datePreset === preset
-                    ? "bg-[#1F1B16] text-white shadow-xs"
+                    ? "bg-stone-900 text-white"
                     : "bg-stone-100 text-stone-600 hover:bg-stone-200 hover:text-stone-900"
                 )}
               >
-                {preset === 'ALL' ? 'All Time' :
+                {preset === 'ALL' ? 'All time' :
                  preset === 'TODAY' ? 'Today' :
-                 preset === 'THIS_WEEK' ? 'This Week' :
-                 preset === 'THIS_MONTH' ? 'This Month' :
-                 preset === 'THIS_QUARTER' ? 'This Quarter' : 'Custom'}
+                 preset === 'THIS_WEEK' ? 'This week' :
+                 preset === 'THIS_MONTH' ? 'This month' :
+                 preset === 'THIS_QUARTER' ? 'This quarter' : 'Custom'}
               </button>
             ))}
           </div>
@@ -371,7 +372,7 @@ export default function Inventory({ searchQuery, forceOpenModal, onModalClose, o
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end pt-2 border-t border-stone-100">
           <div className="space-y-1">
             <label className="text-xs font-medium text-stone-400 flex items-center gap-1">
-              <CalendarIcon className="w-3 h-3 text-[#E54818]" />
+              <CalendarIcon className="w-3.5 h-3.5 text-stone-400" strokeWidth={1.5} />
               From date (restocked)
             </label>
             <input 
@@ -381,13 +382,13 @@ export default function Inventory({ searchQuery, forceOpenModal, onModalClose, o
                 setStartDate(e.target.value);
                 setDatePreset('CUSTOM');
               }}
-              className="w-full px-3 py-2 bg-stone-100 rounded-xl outline-none focus:ring-2 focus:ring-[#E54818]/20 border border-transparent focus:bg-white text-xs font-medium text-[#1F1B16] transition-colors"
+              className="w-full h-10 px-3 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors"
             />
           </div>
 
           <div className="space-y-1">
             <label className="text-xs font-medium text-stone-400 flex items-center gap-1">
-              <CalendarIcon className="w-3 h-3 text-[#E54818]" />
+              <CalendarIcon className="w-3.5 h-3.5 text-stone-400" strokeWidth={1.5} />
               To date (restocked)
             </label>
             <input 
@@ -397,13 +398,13 @@ export default function Inventory({ searchQuery, forceOpenModal, onModalClose, o
                 setEndDate(e.target.value);
                 setDatePreset('CUSTOM');
               }}
-              className="w-full px-3 py-2 bg-stone-100 rounded-xl outline-none focus:ring-2 focus:ring-[#E54818]/20 border border-transparent focus:bg-white text-xs font-medium text-[#1F1B16] transition-colors"
+              className="w-full h-10 px-3 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors"
             />
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#1F1B16] bg-amber-500/10 px-3 py-2 rounded-xl border border-amber-500/20 w-full text-center">
-              Active Scope: {getDateLabel()} ({filteredItems.length} items)
+            <span className="h-10 px-3 flex items-center justify-center rounded-lg bg-stone-900/[0.04] text-[13px] text-stone-600 w-full text-center">
+              Showing: {getDateLabel()} ({filteredItems.length} items)
             </span>
           </div>
         </div>
@@ -417,13 +418,13 @@ export default function Inventory({ searchQuery, forceOpenModal, onModalClose, o
               key={status}
               onClick={() => setFilterStatus(status)}
               className={cn(
-                "px-3 py-1.5 rounded-xl text-xs font-medium transition-colors",
+                "h-8 px-3 rounded-lg text-[13px] transition-colors",
                 filterStatus === status 
-                  ? "bg-stone-900 text-white shadow-sm" 
+                  ? "bg-stone-900 text-white" 
                   : "bg-white border border-stone-200 text-stone-600 hover:border-stone-300"
               )}
             >
-              {status}
+              {formatLabel(status)}
             </button>
           ))}
         </div>
@@ -433,7 +434,7 @@ export default function Inventory({ searchQuery, forceOpenModal, onModalClose, o
           <button
             onClick={() => setViewMode('table')}
             className={cn(
-              "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors",
+              "h-8 flex items-center gap-1.5 px-3 rounded-lg text-[13px] transition-colors",
               viewMode === 'table' ? "bg-white text-stone-900 shadow-xs" : "text-stone-500 hover:text-stone-900"
             )}
           >
@@ -443,7 +444,7 @@ export default function Inventory({ searchQuery, forceOpenModal, onModalClose, o
           <button
             onClick={() => setViewMode('grid')}
             className={cn(
-              "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors",
+              "h-8 flex items-center gap-1.5 px-3 rounded-lg text-[13px] transition-colors",
               viewMode === 'grid' ? "bg-white text-stone-900 shadow-xs" : "text-stone-500 hover:text-stone-900"
             )}
           >
@@ -713,9 +714,9 @@ export default function Inventory({ searchQuery, forceOpenModal, onModalClose, o
             >
               <div className="p-8 border-b border-[#E7E5E4] flex items-center justify-between bg-[#FAFAF9]">
                 <div>
-                  <h2 className="text-2xl font-medium">{editingItem ? 'Edit Item' : 'Add New Item'}</h2>
+                  <h2 className="text-2xl font-medium">{editingItem ? 'Edit item' : 'Add item'}</h2>
                   <p className="text-xs text-stone-500 mt-0.5">
-                    {editingItem ? `Updating ${editingItem.itemName}` : 'Create a new material record with unique item code'}
+                    {editingItem ? `Updating ${editingItem.itemName}` : 'Create a material record with its own item code'}
                   </p>
                 </div>
                 <button 
@@ -762,7 +763,7 @@ export default function Inventory({ searchQuery, forceOpenModal, onModalClose, o
                           setFormItemCode(generateUniqueItemCode(selectedCat));
                           setFormError(null);
                         }}
-                        className="text-[11px] font-medium text-stone-600 hover:text-stone-800 flex items-center gap-1 transition-colors"
+                        className="h-8 -my-2 px-2 -mx-2 rounded-md text-xs text-stone-600 hover:text-stone-900 hover:bg-stone-900/[0.04] flex items-center gap-1 transition-colors"
                         title="Generate a unique SKU code"
                       >
                         <RefreshCw className="w-3 h-3" />
@@ -781,7 +782,7 @@ export default function Inventory({ searchQuery, forceOpenModal, onModalClose, o
                         "w-full px-4 py-3 rounded-xl outline-none focus:ring-2 border-2 transition-colors font-mono font-medium text-sm",
                         items.some(i => i.id !== editingItem?.id && i.itemCode.trim().toLowerCase() === formItemCode.trim().toLowerCase())
                           ? "border-rose-400 focus:ring-rose-400 bg-rose-50 text-rose-900"
-                          : "border-transparent bg-[#F5F5F4] focus:ring-stone-400 focus:bg-white text-stone-900"
+                          : "border-stone-900/[0.12] bg-white focus:border-[#E54818] focus:ring-[#E54818]/15 text-stone-900"
                       )} 
                       placeholder="e.g. SKH-CEM-101" 
                     />
@@ -934,7 +935,7 @@ export default function Inventory({ searchQuery, forceOpenModal, onModalClose, o
                       "w-full px-4 py-3 rounded-xl outline-none focus:ring-2 border-2 transition-colors h-24 text-stone-800",
                       editingItem 
                         ? "bg-[#FAFAF9] border-stone-200 focus:border-stone-400 focus:ring-stone-400 focus:bg-white" 
-                        : "bg-[#F5F5F4] border-transparent focus:border-stone-400 focus:ring-stone-400 focus:bg-white"
+                        : "bg-white border-stone-900/[0.12] focus:border-[#E54818] focus:ring-[#E54818]/15"
                     )} 
                   />
                 </div>
@@ -953,7 +954,7 @@ export default function Inventory({ searchQuery, forceOpenModal, onModalClose, o
                     disabled={isSubmitting || items.some(i => i.id !== editingItem?.id && i.itemCode.trim().toLowerCase() === formItemCode.trim().toLowerCase())}
                     className="flex-1 h-10 px-4 bg-[#E54818] text-white rounded-lg text-sm font-medium hover:bg-[#C83A0F] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed transition-[background-color,transform]"
                   >
-                    {isSubmitting ? 'Saving...' : (editingItem ? 'Update Item' : 'Add Item')}
+                    {isSubmitting ? 'Saving' : (editingItem ? 'Save changes' : 'Add item')}
                   </button>
                 </div>
               </form>

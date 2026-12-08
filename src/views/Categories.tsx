@@ -102,7 +102,7 @@ export default function Categories({ searchQuery, userRole = 'ADMIN', currentUse
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-[28px] leading-tight font-medium text-stone-900">Categories</h1>
-          <p className="text-[#6F675C]">Organize and classify all inventory items for Saka Homes.</p>
+          <p className="text-[#6F675C]">Organize and classify all inventory items for Saka Homes</p>
         </div>
         <button 
           onClick={() => {
@@ -147,7 +147,7 @@ export default function Categories({ searchQuery, userRole = 'ADMIN', currentUse
                   }
                   handleDeleteCategory(category.id);
                 }}
-                className="text-[#A8A29E] hover:text-red-500 transition-colors"
+                className="p-2 -m-2 rounded-md text-[#A8A29E] hover:text-red-600 hover:bg-red-50 transition-colors"
                 title="Delete Category"
               >
                 <X className="w-5 h-5" />
@@ -269,7 +269,7 @@ export default function Categories({ searchQuery, userRole = 'ADMIN', currentUse
                     disabled={isSubmitting}
                     className="flex-1 h-10 px-4 bg-[#E54818] text-white rounded-lg text-sm font-medium hover:bg-[#C83A0F] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed transition-[background-color,transform]"
                   >
-                    {isSubmitting ? 'Creating...' : 'Create Category'}
+                    {isSubmitting ? 'Creating' : 'Create category'}
                   </button>
                 </div>
               </form>

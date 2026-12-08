@@ -275,12 +275,12 @@ export default function StockMovements({
   const lowStockItems = items.filter(i => i.status === 'LOW STOCK' || i.status === 'OUT OF STOCK');
 
   const getDateLabel = () => {
-    if (!startDate && !endDate) return 'All Time';
+    if (!startDate && !endDate) return 'All time';
     if (startDate === endDate && startDate) return `Date: ${startDate}`;
     if (startDate && endDate) return `Period: ${startDate} to ${endDate}`;
     if (startDate) return `From: ${startDate}`;
     if (endDate) return `Up to: ${endDate}`;
-    return 'All Time';
+    return 'All time';
   };
 
   const handleExportCSV = () => {
@@ -308,23 +308,23 @@ export default function StockMovements({
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 print:hidden">
         <div>
           <h1 className="text-[28px] leading-tight font-medium text-stone-900">Stock movements</h1>
-          <p className="text-stone-500 text-xs sm:text-sm">Track materials issued out to site, restocked, or adjusted with real-time stock updates.</p>
+          <p className="text-stone-500 text-xs sm:text-sm">Track materials issued out to site, restocked, or adjusted with real-time stock updates</p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <button 
             onClick={handleExportCSV}
-            className="flex items-center gap-2 px-3 py-2 border border-stone-200 bg-white rounded-xl text-xs font-medium text-[#1F1B16] hover:bg-[#FAF8F5] transition-colors shadow-2xs"
+            className="h-9 flex items-center gap-2 px-3 border border-stone-900/[0.10] bg-white rounded-lg text-[13px] text-stone-700 hover:bg-stone-50 transition-colors"
             title="Export CSV spreadsheet"
           >
-            <FileDown className="w-4 h-4 text-[#E54818]" />
+            <FileDown className="w-4 h-4 text-stone-500" strokeWidth={1.5} />
             <span>Export CSV</span>
           </button>
           <button 
             onClick={handleExportPDF}
-            className="flex items-center gap-2 px-3 py-2 border border-stone-200 bg-stone-50/60 rounded-xl text-xs font-medium text-[#1F1B16] hover:bg-stone-100/60 transition-colors shadow-2xs"
+            className="h-9 flex items-center gap-2 px-3 border border-stone-900/[0.10] bg-white rounded-lg text-[13px] text-stone-700 hover:bg-stone-50 transition-colors"
             title="Export formatted PDF table report"
           >
-            <FileText className="w-4 h-4 text-[#2B1A70]" />
+            <FileText className="w-4 h-4 text-stone-500" strokeWidth={1.5} />
             <span>Export PDF</span>
           </button>
           <button 
@@ -335,9 +335,9 @@ export default function StockMovements({
               }
               handleOpenRestockModal();
             }}
-            className="flex items-center gap-2 px-3 py-2 bg-[#1F1B16] text-white rounded-xl text-xs font-medium shadow hover:bg-stone-950 transition-colors"
+            className="h-9 flex items-center gap-2 px-3 border border-stone-900/[0.10] bg-white rounded-lg text-[13px] text-stone-700 hover:bg-stone-50 transition-colors"
           >
-            <RefreshCw className="w-4 h-4 text-amber-300" />
+            <RefreshCw className="w-4 h-4" strokeWidth={1.5} />
             <span>Restock</span>
           </button>
           <button 
@@ -348,7 +348,7 @@ export default function StockMovements({
               }
               handleOpenIssueModal();
             }}
-            className="flex items-center gap-2 px-4 py-2 bg-[#E54818] text-white rounded-xl font-medium hover:bg-[#C83A0F] transition-colors text-xs"
+            className="h-9 flex items-center gap-2 px-4 bg-[#E54818] text-white rounded-lg text-[13px] font-medium hover:bg-[#C83A0F] active:scale-[0.98] transition-[background-color,transform]"
           >
             <Send className="w-4 h-4" />
             <span>Issue / dispatch</span>
@@ -356,48 +356,32 @@ export default function StockMovements({
         </div>
       </div>
 
-      {/* Summary Stat Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 print:hidden">
-        <div className="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-2xs flex items-center justify-between">
-          <div>
-            <p className="text-xs font-medium text-stone-400">Total dispatched out</p>
-            <p className="text-3xl font-heading font-medium text-[#E54818] mt-1">{totalIssuedCount}</p>
-            <p className="text-xs text-stone-500 mt-1">Material units issued to site</p>
-          </div>
-          <div className="p-3 bg-orange-50 text-[#E54818] rounded-2xl border border-orange-100">
-            <Send className="w-6 h-6" />
-          </div>
+      {/* Summary stats */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 print:hidden">
+        <div className="bg-white p-5 rounded-xl border border-stone-900/[0.08]">
+          <p className="text-[13px] text-stone-500 flex items-center gap-2">Total dispatched out</p>
+          <p className="text-[28px] leading-none font-medium text-stone-900 tabular-nums mt-3">{totalIssuedCount}</p>
+          <p className="text-xs text-stone-500 mt-2">Material units issued to site</p>
         </div>
-
-        <div className="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-2xs flex items-center justify-between">
-          <div>
-            <p className="text-xs font-medium text-stone-400">Total restocked</p>
-            <p className="text-3xl font-heading font-medium text-[#1F1B16] mt-1">{totalRestockedCount}</p>
-            <p className="text-xs text-stone-500 mt-1">Units received into storage</p>
-          </div>
-          <div className="p-3 bg-stone-50 text-[#1F1B16] rounded-2xl border border-stone-100">
-            <RefreshCw className="w-6 h-6" />
-          </div>
+        <div className="bg-white p-5 rounded-xl border border-stone-900/[0.08]">
+          <p className="text-[13px] text-stone-500 flex items-center gap-2">Total restocked</p>
+          <p className="text-[28px] leading-none font-medium text-stone-900 tabular-nums mt-3">{totalRestockedCount}</p>
+          <p className="text-xs text-stone-500 mt-2">Units received into storage</p>
         </div>
-
-        <div className="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-2xs flex items-center justify-between">
-          <div>
-            <p className="text-xs font-medium text-stone-400">Low/out of stock</p>
-            <p className="text-3xl font-heading font-medium text-rose-600 mt-1">{lowStockItems.length}</p>
-            <p className="text-xs text-stone-500 mt-1">Requires reorder dispatch</p>
-          </div>
-          <div className="p-3 bg-rose-50 text-rose-600 rounded-2xl border border-rose-100">
-            <AlertTriangle className="w-6 h-6" />
-          </div>
+        <div className="bg-white p-5 rounded-xl border border-stone-900/[0.08]">
+          <p className="text-[13px] text-stone-500 flex items-center gap-2">{lowStockItems.length > 0 && <span className="w-1.5 h-1.5 rounded-full bg-red-600" />}Low or out of stock</p>
+          <p className="text-[28px] leading-none font-medium text-stone-900 tabular-nums mt-3">{lowStockItems.length}</p>
+          <p className="text-xs text-stone-500 mt-2">Needs a restock</p>
         </div>
       </div>
 
       {/* Date Filter & Preset Bar */}
-      <div className="bg-white p-5 rounded-2xl border-2 border-[#E7E5E4] shadow-sm space-y-4 print:hidden">
+      <div className="bg-white p-5 rounded-xl border border-stone-900/[0.08] space-y-4 print:hidden">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-xs font-medium text-[#292524]">
-            <Filter className="w-4 h-4 text-stone-600" />
-            <span>Date Scope Filter (Applies to Table & CSV Export):</span>
+            <Filter className="w-4 h-4 text-stone-400" strokeWidth={1.5} />
+            <span>Date range</span>
+            <span className="text-stone-500">· also applies to exports</span>
           </div>
           {/* Quick Date Presets */}
           <div className="flex flex-wrap items-center gap-2">
@@ -406,17 +390,17 @@ export default function StockMovements({
                 key={preset}
                 onClick={() => handlePresetChange(preset)}
                 className={cn(
-                  "px-3 py-1.5 rounded-xl text-xs font-medium transition-colors",
+                  "h-8 px-3 rounded-lg text-[13px] transition-colors",
                   datePreset === preset
                     ? "bg-stone-900 text-white"
-                    : "bg-[#F5F5F4] text-[#6F675C] hover:bg-[#E7E5E4] hover:text-[#292524]"
+                    : "bg-stone-100 text-stone-600 hover:bg-stone-200 hover:text-stone-900"
                 )}
               >
-                {preset === 'ALL' ? 'All Time' :
+                {preset === 'ALL' ? 'All time' :
                  preset === 'TODAY' ? 'Today' :
-                 preset === 'THIS_WEEK' ? 'This Week' :
-                 preset === 'THIS_MONTH' ? 'This Month' :
-                 preset === 'THIS_QUARTER' ? 'This Quarter' : 'Custom'}
+                 preset === 'THIS_WEEK' ? 'This week' :
+                 preset === 'THIS_MONTH' ? 'This month' :
+                 preset === 'THIS_QUARTER' ? 'This quarter' : 'Custom'}
               </button>
             ))}
           </div>
@@ -436,7 +420,7 @@ export default function StockMovements({
                 setStartDate(e.target.value);
                 setDatePreset('CUSTOM');
               }}
-              className="w-full px-3 py-2 bg-[#F5F5F4] rounded-xl outline-none focus:ring-2 focus:ring-stone-400 border border-transparent focus:bg-white text-xs font-medium text-[#292524] transition-colors"
+              className="w-full h-10 px-3 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors"
             />
           </div>
 
@@ -452,7 +436,7 @@ export default function StockMovements({
                 setEndDate(e.target.value);
                 setDatePreset('CUSTOM');
               }}
-              className="w-full px-3 py-2 bg-[#F5F5F4] rounded-xl outline-none focus:ring-2 focus:ring-stone-400 border border-transparent focus:bg-white text-xs font-medium text-[#292524] transition-colors"
+              className="w-full h-10 px-3 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors"
             />
           </div>
 
@@ -468,7 +452,7 @@ export default function StockMovements({
       <div className="flex flex-wrap gap-2 print:hidden">
         {[
           { id: 'ALL', label: 'All Movements' },
-          { id: 'ISSUED_OUT', label: 'Issued Out' },
+          { id: 'ISSUED_OUT', label: 'Issued out' },
           { id: 'RESTOCKED', label: 'Restocked' },
           { id: 'ADJUSTMENT', label: 'Adjustments' }
         ].map((tab) => (
@@ -700,7 +684,7 @@ export default function StockMovements({
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label className="text-xs font-semibold text-[#6F675C]">
-                      Quantity to {modalMode === 'ISSUED_OUT' ? 'Issue' : 'Restock'}
+                      Quantity to {modalMode === 'ISSUED_OUT' ? 'issue' : 'restock'}
                     </label>
                     <input 
                       type="number" 
@@ -769,7 +753,7 @@ export default function StockMovements({
                       modalMode === 'ISSUED_OUT' ? "bg-amber-600 hover:bg-amber-700 shadow-amber-100" : "bg-emerald-600 hover:bg-emerald-700 shadow-emerald-100"
                     )}
                   >
-                    Confirm {modalMode === 'ISSUED_OUT' ? 'Issuance' : 'Restock'}
+                    Confirm {modalMode === 'ISSUED_OUT' ? 'issue' : 'restock'}
                   </button>
                 </div>
               </form>

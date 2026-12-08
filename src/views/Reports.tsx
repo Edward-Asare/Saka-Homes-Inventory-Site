@@ -148,7 +148,7 @@ export default function Reports({ searchQuery = '', currentUser }: ReportsProps)
     if (startDate && endDate) return `Period: ${startDate} to ${endDate}`;
     if (startDate) return `From: ${startDate}`;
     if (endDate) return `Up to: ${endDate}`;
-    return 'All Time';
+    return 'All time';
   };
 
   const handleDownloadPDF = () => {
@@ -216,13 +216,13 @@ export default function Reports({ searchQuery = '', currentUser }: ReportsProps)
           </div>
           <div>
             <h1 className="text-[28px] leading-tight font-medium text-stone-900">Reports</h1>
-            <p className="text-stone-500 text-xs sm:text-sm">Generate, filter, and export customized stock summaries by date range.</p>
+            <p className="text-stone-500 text-xs sm:text-sm">Generate, filter, and export customized stock summaries by date range</p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <button 
             onClick={handleExportExcel}
-            className="flex items-center gap-2 px-3 py-2 border border-stone-200 bg-white rounded-xl text-xs font-medium text-[#1F1B16] hover:bg-[#FAF8F5] transition-colors shadow-2xs"
+            className="h-9 flex items-center gap-2 px-3 border border-stone-900/[0.10] bg-white rounded-lg text-[13px] text-stone-700 hover:bg-stone-50 transition-colors"
             title="Export CSV spreadsheet"
           >
             <FileSpreadsheet className="w-4 h-4 text-[#E54818]" />
@@ -230,10 +230,10 @@ export default function Reports({ searchQuery = '', currentUser }: ReportsProps)
           </button>
           <button 
             onClick={handleDownloadPDF}
-            className="flex items-center gap-2 px-3 py-2 border border-stone-200 bg-stone-50/60 rounded-xl text-xs font-medium text-[#1F1B16] hover:bg-stone-100/60 transition-colors shadow-2xs"
+            className="h-9 flex items-center gap-2 px-3 border border-stone-900/[0.10] bg-white rounded-lg text-[13px] text-stone-700 hover:bg-stone-50 transition-colors"
             title="Download formatted PDF document with tables"
           >
-            <Download className="w-4 h-4 text-[#2B1A70]" />
+            <Download className="w-4 h-4 text-stone-500" strokeWidth={1.5} />
             <span>Export PDF report</span>
           </button>
           <button 
@@ -251,7 +251,7 @@ export default function Reports({ searchQuery = '', currentUser }: ReportsProps)
       <div className="bg-white p-6 rounded-2xl border-2 border-[#E7E5E4] shadow-sm space-y-6 print:hidden">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E7E5E4] pb-5">
           <div className="flex items-center gap-2 text-sm font-medium text-[#292524]">
-            <Filter className="w-4 h-4 text-stone-600" />
+            <Filter className="w-4 h-4 text-stone-400" strokeWidth={1.5} />
             <span>Report filter & date scope</span>
           </div>
 
@@ -262,17 +262,17 @@ export default function Reports({ searchQuery = '', currentUser }: ReportsProps)
                 key={preset}
                 onClick={() => handlePresetChange(preset)}
                 className={cn(
-                  "px-3 py-1.5 rounded-xl text-xs font-medium transition-colors",
+                  "h-8 px-3 rounded-lg text-[13px] transition-colors",
                   datePreset === preset
                     ? "bg-stone-900 text-white"
-                    : "bg-[#F5F5F4] text-[#6F675C] hover:bg-[#E7E5E4] hover:text-[#292524]"
+                    : "bg-stone-100 text-stone-600 hover:bg-stone-200 hover:text-stone-900"
                 )}
               >
-                {preset === 'ALL' ? 'All Time' :
+                {preset === 'ALL' ? 'All time' :
                  preset === 'TODAY' ? 'Today' :
-                 preset === 'THIS_WEEK' ? 'This Week' :
-                 preset === 'THIS_MONTH' ? 'This Month' :
-                 preset === 'THIS_QUARTER' ? 'This Quarter' : 'Custom Dates'}
+                 preset === 'THIS_WEEK' ? 'This week' :
+                 preset === 'THIS_MONTH' ? 'This month' :
+                 preset === 'THIS_QUARTER' ? 'This quarter' : 'Custom dates'}
               </button>
             ))}
           </div>
@@ -292,7 +292,7 @@ export default function Reports({ searchQuery = '', currentUser }: ReportsProps)
                 setStartDate(e.target.value);
                 setDatePreset('CUSTOM');
               }}
-              className="w-full px-4 py-2.5 bg-[#F5F5F4] rounded-xl outline-none focus:ring-2 focus:ring-stone-400 border-2 border-transparent focus:bg-white text-xs font-medium text-[#292524] transition-colors"
+              className="w-full h-10 px-3 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors"
             />
           </div>
 
@@ -308,7 +308,7 @@ export default function Reports({ searchQuery = '', currentUser }: ReportsProps)
                 setEndDate(e.target.value);
                 setDatePreset('CUSTOM');
               }}
-              className="w-full px-4 py-2.5 bg-[#F5F5F4] rounded-xl outline-none focus:ring-2 focus:ring-stone-400 border-2 border-transparent focus:bg-white text-xs font-medium text-[#292524] transition-colors"
+              className="w-full h-10 px-3 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors"
             />
           </div>
 
@@ -319,7 +319,7 @@ export default function Reports({ searchQuery = '', currentUser }: ReportsProps)
             <select
               value={reportScope}
               onChange={(e) => setReportScope(e.target.value as ReportScope)}
-              className="w-full px-4 py-2.5 bg-[#F5F5F4] rounded-xl outline-none focus:ring-2 focus:ring-stone-400 border-2 border-transparent focus:bg-white text-xs font-medium text-[#292524] transition-colors"
+              className="w-full h-10 px-3 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors"
             >
               <option value="ALL">All report sections</option>
               <option value="MOVEMENTS">Stock movements & issuances only</option>
@@ -351,7 +351,7 @@ export default function Reports({ searchQuery = '', currentUser }: ReportsProps)
       {/* Printable Report Header */}
       <div className="hidden print:block border-b-2 border-stone-800 pb-4 mb-6">
         <h1 className="text-2xl font-semibold text-stone-900">Saka Homes Limited · Materials and inventory report</h1>
-        <p className="text-sm font-semibold text-stone-600 mt-1">Date Scope: {getDateLabel()} | Generated: {new Date().toLocaleString()}</p>
+        <p className="text-sm font-semibold text-stone-600 mt-1">Date range: {getDateLabel()} · Generated {new Date().toLocaleString()}</p>
       </div>
 
       {/* Filtered Dynamic Summary Metrics Cards */}

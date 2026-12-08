@@ -121,12 +121,12 @@ export default function PurchaseOrders({ searchQuery, userRole = 'ADMIN', curren
   });
 
   const getDateLabel = () => {
-    if (!startDate && !endDate) return 'All Time';
+    if (!startDate && !endDate) return 'All time';
     if (startDate === endDate && startDate) return `Date: ${startDate}`;
     if (startDate && endDate) return `Period: ${startDate} to ${endDate}`;
     if (startDate) return `From: ${startDate}`;
     if (endDate) return `Up to: ${endDate}`;
-    return 'All Time';
+    return 'All time';
   };
 
   const handleExportCSV = () => {
@@ -200,23 +200,23 @@ export default function PurchaseOrders({ searchQuery, userRole = 'ADMIN', curren
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-[28px] leading-tight font-medium text-stone-900">Purchase orders</h1>
-          <p className="text-[#6F675C]">Tracker for material procurement and automatic store restocking.</p>
+          <p className="text-[#6F675C]">Tracker for material procurement and automatic store restocking</p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <button 
             onClick={handleExportCSV}
-            className="flex items-center gap-2 px-3 py-2 border border-stone-200 bg-white rounded-xl text-xs font-medium text-[#1F1B16] hover:bg-[#FAF8F5] transition-colors shadow-2xs"
+            className="h-9 flex items-center gap-2 px-3 border border-stone-900/[0.10] bg-white rounded-lg text-[13px] text-stone-700 hover:bg-stone-50 transition-colors"
             title="Export CSV spreadsheet"
           >
-            <FileDown className="w-4 h-4 text-[#E54818]" />
+            <FileDown className="w-4 h-4 text-stone-500" strokeWidth={1.5} />
             <span>Export CSV</span>
           </button>
           <button 
             onClick={handleExportPDF}
-            className="flex items-center gap-2 px-3 py-2 border border-stone-200 bg-stone-50/60 rounded-xl text-xs font-medium text-[#1F1B16] hover:bg-stone-100/60 transition-colors shadow-2xs"
+            className="h-9 flex items-center gap-2 px-3 border border-stone-900/[0.10] bg-white rounded-lg text-[13px] text-stone-700 hover:bg-stone-50 transition-colors"
             title="Export formatted PDF table report"
           >
-            <FileText className="w-4 h-4 text-[#2B1A70]" />
+            <FileText className="w-4 h-4 text-stone-500" strokeWidth={1.5} />
             <span>Export PDF</span>
           </button>
           <button 
@@ -227,7 +227,7 @@ export default function PurchaseOrders({ searchQuery, userRole = 'ADMIN', curren
               }
               setIsModalOpen(true);
             }}
-            className="flex items-center gap-2 px-4 py-2 bg-[#E54818] text-white rounded-xl font-medium hover:bg-[#C83A0F] transition-colors text-xs"
+            className="h-9 flex items-center gap-2 px-4 bg-[#E54818] text-white rounded-lg text-[13px] font-medium hover:bg-[#C83A0F] active:scale-[0.98] transition-[background-color,transform]"
           >
             <Plus className="w-4 h-4" />
             <span>New order</span>
@@ -239,8 +239,9 @@ export default function PurchaseOrders({ searchQuery, userRole = 'ADMIN', curren
       <div className="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-xs font-medium text-[#1F1B16]">
-            <Filter className="w-4 h-4 text-[#E54818]" />
-            <span>Date Scope Filter (Applies to Orders & CSV Export):</span>
+            <Filter className="w-4 h-4 text-stone-400" strokeWidth={1.5} />
+            <span>Date range</span>
+            <span className="text-stone-500">· also applies to exports</span>
           </div>
           {/* Quick Date Presets */}
           <div className="flex flex-wrap items-center gap-2">
@@ -249,17 +250,17 @@ export default function PurchaseOrders({ searchQuery, userRole = 'ADMIN', curren
                 key={preset}
                 onClick={() => handlePresetChange(preset)}
                 className={cn(
-                  "px-3 py-1.5 rounded-xl text-xs font-medium transition-colors",
+                  "h-8 px-3 rounded-lg text-[13px] transition-colors",
                   datePreset === preset
-                    ? "bg-[#1F1B16] text-white shadow-xs"
+                    ? "bg-stone-900 text-white"
                     : "bg-stone-100 text-stone-600 hover:bg-stone-200 hover:text-stone-900"
                 )}
               >
-                {preset === 'ALL' ? 'All Time' :
+                {preset === 'ALL' ? 'All time' :
                  preset === 'TODAY' ? 'Today' :
-                 preset === 'THIS_WEEK' ? 'This Week' :
-                 preset === 'THIS_MONTH' ? 'This Month' :
-                 preset === 'THIS_QUARTER' ? 'This Quarter' : 'Custom'}
+                 preset === 'THIS_WEEK' ? 'This week' :
+                 preset === 'THIS_MONTH' ? 'This month' :
+                 preset === 'THIS_QUARTER' ? 'This quarter' : 'Custom'}
               </button>
             ))}
           </div>
@@ -269,7 +270,7 @@ export default function PurchaseOrders({ searchQuery, userRole = 'ADMIN', curren
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end pt-2 border-t border-stone-100">
           <div className="space-y-1">
             <label className="text-xs font-medium text-stone-400 flex items-center gap-1">
-              <CalendarIcon className="w-3 h-3 text-[#E54818]" />
+              <CalendarIcon className="w-3.5 h-3.5 text-stone-400" strokeWidth={1.5} />
               From order date
             </label>
             <input 
@@ -279,13 +280,13 @@ export default function PurchaseOrders({ searchQuery, userRole = 'ADMIN', curren
                 setStartDate(e.target.value);
                 setDatePreset('CUSTOM');
               }}
-              className="w-full px-3 py-2 bg-stone-100 rounded-xl outline-none focus:ring-2 focus:ring-[#E54818]/20 border border-transparent focus:bg-white text-xs font-medium text-[#1F1B16] transition-colors"
+              className="w-full h-10 px-3 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors"
             />
           </div>
 
           <div className="space-y-1">
             <label className="text-xs font-medium text-stone-400 flex items-center gap-1">
-              <CalendarIcon className="w-3 h-3 text-[#E54818]" />
+              <CalendarIcon className="w-3.5 h-3.5 text-stone-400" strokeWidth={1.5} />
               To order date
             </label>
             <input 
@@ -295,13 +296,13 @@ export default function PurchaseOrders({ searchQuery, userRole = 'ADMIN', curren
                 setEndDate(e.target.value);
                 setDatePreset('CUSTOM');
               }}
-              className="w-full px-3 py-2 bg-stone-100 rounded-xl outline-none focus:ring-2 focus:ring-[#E54818]/20 border border-transparent focus:bg-white text-xs font-medium text-[#1F1B16] transition-colors"
+              className="w-full h-10 px-3 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors"
             />
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#1F1B16] bg-amber-500/10 px-3 py-2 rounded-xl border border-amber-500/20 w-full text-center">
-              Active Scope: {getDateLabel()} ({filteredPos.length} orders)
+            <span className="h-10 px-3 flex items-center justify-center rounded-lg bg-stone-900/[0.04] text-[13px] text-stone-600 w-full text-center">
+              Showing: {getDateLabel()} ({filteredPos.length} orders)
             </span>
           </div>
         </div>

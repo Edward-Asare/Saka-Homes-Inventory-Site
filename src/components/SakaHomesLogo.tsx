@@ -87,7 +87,7 @@ export default function SakaHomesLogo({
             Saka Homes
           </span>
           {showSubtitle && (
-            <span className={`text-[10px] uppercase font-sans font-semibold tracking-[0.18em] ${
+            <span className={`text-[10px] uppercase font-sans font-semibold tracking-[0.18em] whitespace-nowrap ${
               variant === 'white' ? 'text-orange-400' : 'text-orange-600'
             }`}>
               Inventory System

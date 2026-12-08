@@ -267,7 +267,7 @@ export default function ActivityLogs({ currentUser, onAccessDenied }: ActivityLo
               <h1 className="text-[28px] leading-tight font-medium text-stone-900">Activity log</h1>
             </div>
             <p className="text-stone-500 text-xs sm:text-sm pl-11">
-              Comprehensive chronological log recording all inventory changes, stock dispatches, PO fulfillments, and user account actions with user attribution.
+              Comprehensive chronological log recording all inventory changes, stock dispatches, PO fulfillments, and user account actions with user attribution
             </p>
           </div>
 
@@ -423,13 +423,13 @@ export default function ActivityLogs({ currentUser, onAccessDenied }: ActivityLo
 
           {/* Date range */}
           <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1.5 bg-stone-50 border border-stone-200 rounded-xl px-2.5 py-1.5 text-xs">
+            <div className="h-10 flex items-center gap-1.5 bg-white border border-stone-900/[0.12] rounded-lg px-3 text-sm min-w-0">
               <Calendar className="w-3.5 h-3.5 text-stone-400" />
               <input
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="bg-transparent text-xs font-semibold text-[#1F1B16] focus:outline-none"
+                className="h-full min-w-0 bg-transparent text-sm text-stone-900 focus:outline-none"
                 title="From date"
               />
               <span className="text-stone-400">to</span>
@@ -437,7 +437,7 @@ export default function ActivityLogs({ currentUser, onAccessDenied }: ActivityLo
                 type="date"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                className="bg-transparent text-xs font-semibold text-[#1F1B16] focus:outline-none"
+                className="h-full min-w-0 bg-transparent text-sm text-stone-900 focus:outline-none"
                 title="To date"
               />
               {(startDate || endDate) && (
@@ -585,7 +585,7 @@ export default function ActivityLogs({ currentUser, onAccessDenied }: ActivityLo
                     {/* Right Column: User Attribution + Timestamp */}
                     <div className="flex md:flex-col items-center md:items-end justify-between md:justify-start gap-2 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-stone-100">
                       <div className="flex items-center gap-2">
-                        <div className="w-6 h-6 rounded-lg bg-stone-200 text-stone-700 font-semibold text-xs shadow-2xs">
+                        <div className="w-6 h-6 rounded-lg bg-stone-200 flex items-center justify-center text-stone-700 font-semibold text-xs shadow-2xs">
                           {log.actorUsername[0]?.toUpperCase() || 'U'}
                         </div>
                         <div className="text-left md:text-right">

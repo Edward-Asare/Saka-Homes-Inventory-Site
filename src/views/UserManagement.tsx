@@ -281,36 +281,22 @@ export default function UserManagement({ currentUser, onAccessDenied }: UserMana
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-amber-900/10 shadow-sm">
-        <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-stone-100 border border-stone-900/[0.08] text-stone-700 shadow-md">
-            <Users className="w-6 h-6" />
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="space-y-1">
+          <div className="flex items-center gap-3 flex-wrap">
+            <h1 className="text-[28px] leading-tight font-medium text-stone-900">User accounts</h1>
+            <span className="whitespace-nowrap font-mono text-xs leading-5 text-stone-500 border border-stone-900/[0.12] rounded px-1.5">Admin only</span>
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-[28px] leading-tight font-medium text-stone-900">User accounts</h1>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-[#C83A0F] border border-orange-200">
-                Admin area
-              </span>
-            </div>
-            <p className="text-xs text-stone-500 mt-0.5">
-              Enforce server-side role permissions, issue temporary credentials, and inspect security audit trails.
-            </p>
-          </div>
+          <p className="text-sm text-stone-500">Roles, temporary passwords and the security audit trail</p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <button
             onClick={() => setActiveTab(activeTab === 'users' ? 'audit' : 'users')}
-            className={cn(
-              "px-4 py-2.5 rounded-xl text-xs font-medium border transition-colors flex items-center gap-2",
-              activeTab === 'audit'
-                ? "bg-[#1F1B16] text-white border-[#1F1B16]"
-                : "bg-stone-50 border-stone-200 text-stone-700 hover:bg-stone-100"
-            )}
+            className="h-9 flex items-center gap-2 px-3 border border-stone-900/[0.10] bg-white rounded-lg text-[13px] text-stone-700 hover:bg-stone-50 transition-colors"
           >
-            <History className="w-4 h-4" />
-            <span>{activeTab === 'audit' ? 'View Accounts' : 'Audit Logs'}</span>
+            <History className="w-4 h-4 text-stone-500" strokeWidth={1.5} />
+            <span>{activeTab === 'audit' ? 'View accounts' : 'Audit log'}</span>
           </button>
 
           <button
@@ -321,50 +307,35 @@ export default function UserManagement({ currentUser, onAccessDenied }: UserMana
               setError(null);
               setIsCreateModalOpen(true);
             }}
-            className="flex items-center gap-2 px-4 py-2.5 bg-[#E54818] text-white rounded-xl text-xs font-medium hover:bg-[#C83A0F] active:scale-95 transition-colors"
+            className="h-9 flex items-center gap-2 px-4 bg-[#E54818] text-white rounded-lg text-[13px] font-medium hover:bg-[#C83A0F] active:scale-[0.98] transition-[background-color,transform]"
           >
-            <UserPlus className="w-4 h-4" />
+            <UserPlus className="w-4 h-4" strokeWidth={1.5} />
             <span>Create user</span>
           </button>
         </div>
       </div>
 
-      {/* Metric Cards */}
+      {/* Metric cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-4.5 rounded-2xl border border-amber-900/10 shadow-2xs space-y-2">
-          <div className="flex items-center justify-between text-stone-400">
-            <span className="text-xs font-medium">Total accounts</span>
-            <Users className="w-4 h-4 text-[#1F1B16]" />
-          </div>
-          <p className="text-2xl font-semibold text-[#1F1B16]">{totalUsersCount}</p>
-          <p className="text-[11px] text-stone-500 font-medium">Registered in PostgreSQL</p>
+        <div className="bg-white p-5 rounded-xl border border-stone-900/[0.08]">
+          <p className="text-[13px] text-stone-500 flex items-center gap-2">Total accounts</p>
+          <p className="text-[28px] leading-none font-medium text-stone-900 tabular-nums mt-3">{totalUsersCount}</p>
+          <p className="text-xs text-stone-500 mt-2">All user accounts</p>
         </div>
-
-        <div className="bg-white p-4.5 rounded-2xl border border-amber-900/10 shadow-2xs space-y-2">
-          <div className="flex items-center justify-between text-emerald-600">
-            <span className="text-xs font-medium">Active status</span>
-            <UserCheck className="w-4 h-4" />
-          </div>
-          <p className="text-2xl font-semibold text-emerald-600">{activeUsersCount}</p>
-          <p className="text-[11px] text-stone-500 font-medium">Authorized to authenticate</p>
+        <div className="bg-white p-5 rounded-xl border border-stone-900/[0.08]">
+          <p className="text-[13px] text-stone-500 flex items-center gap-2">Active</p>
+          <p className="text-[28px] leading-none font-medium text-stone-900 tabular-nums mt-3">{activeUsersCount}</p>
+          <p className="text-xs text-stone-500 mt-2">Allowed to sign in</p>
         </div>
-
-        <div className="bg-white p-4.5 rounded-2xl border border-amber-900/10 shadow-2xs space-y-2">
-          <div className="flex items-center justify-between text-orange-600">
-            <span className="text-xs font-medium">Administrators</span>
-            <ShieldAlert className="w-4 h-4" />
-          </div>
-          <p className="text-2xl font-semibold text-[#E54818]">{adminCount}</p>
-          <p className="text-[11px] text-stone-500 font-medium">Full governance control</p>
+        <div className="bg-white p-5 rounded-xl border border-stone-900/[0.08]">
+          <p className="text-[13px] text-stone-500 flex items-center gap-2">Administrators</p>
+          <p className="text-[28px] leading-none font-medium text-stone-900 tabular-nums mt-3">{adminCount}</p>
+          <p className="text-xs text-stone-500 mt-2">Full access</p>
         </div>
-
-        <div className="bg-white p-4.5 rounded-2xl border border-amber-900/10 shadow-2xs space-y-2">
-          <div className="flex items-center justify-between text-amber-600">
-            <span className="text-xs font-medium">Pending password</span>
-            <KeyRound className="w-4 h-4" />
-          </div>
-          <p className="text-2xl font-semibold text-amber-600">{pendingPasswordCount}</p>
-          <p className="text-[11px] text-stone-500 font-medium">First-login change required</p>
+        <div className="bg-white p-5 rounded-xl border border-stone-900/[0.08]">
+          <p className="text-[13px] text-stone-500 flex items-center gap-2">{pendingPasswordCount > 0 && <span className="w-1.5 h-1.5 rounded-full bg-amber-600" />}Pending password</p>
+          <p className="text-[28px] leading-none font-medium text-stone-900 tabular-nums mt-3">{pendingPasswordCount}</p>
+          <p className="text-xs text-stone-500 mt-2">Must change at next sign-in</p>
         </div>
       </div>
 
@@ -407,49 +378,52 @@ export default function UserManagement({ currentUser, onAccessDenied }: UserMana
 
       {/* Main Tab Content */}
       {activeTab === 'users' ? (
-        <div className="bg-white rounded-2xl border border-amber-900/10 shadow-sm overflow-hidden space-y-4 p-6">
-          {/* Controls Bar */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pb-2 border-b border-stone-100">
+        <div className="bg-white rounded-xl border border-stone-900/[0.08] overflow-hidden space-y-4 p-4 sm:p-6">
+          {/* Controls bar */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-900/[0.06]">
             <div className="relative w-full sm:w-80">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" strokeWidth={1.5} />
               <input
-                type="text"
-                placeholder="Filter by name or username..."
+                type="search"
+                placeholder="Filter by name or username"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs font-semibold text-[#1F1B16] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E54818] transition-colors"
+                className="w-full h-10 pl-9 pr-3 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-900 outline-none focus:border-[#E54818] focus:ring-2 focus:ring-[#E54818]/15 transition-colors"
               />
             </div>
 
-            <div className="flex items-center gap-2 w-full sm:w-auto">
+            <div className="grid grid-cols-[1fr_1fr_auto] sm:flex sm:items-center gap-2 w-full sm:w-auto">
               <select
                 value={roleFilter}
                 onChange={(e) => setRoleFilter(e.target.value)}
-                className="px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-700 focus:outline-none"
+                aria-label="Filter by role"
+                className="min-w-0 h-10 px-3 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-700 outline-none focus:border-[#E54818]"
               >
                 <option value="ALL">All roles</option>
                 <option value="ADMIN">Admin</option>
-                <option value="MANAGER">Manager (operations)</option>
-                <option value="GUEST">Guest (viewer)</option>
+                <option value="MANAGER">Manager</option>
+                <option value="GUEST">Guest</option>
               </select>
 
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-700 focus:outline-none"
+                aria-label="Filter by status"
+                className="min-w-0 h-10 px-3 bg-white border border-stone-900/[0.12] rounded-lg text-sm text-stone-700 outline-none focus:border-[#E54818]"
               >
-                <option value="ALL">All status</option>
-                <option value="ACTIVE">Active only</option>
+                <option value="ALL">Any status</option>
+                <option value="ACTIVE">Active</option>
                 <option value="INACTIVE">Deactivated</option>
               </select>
 
               <button
                 onClick={fetchUsers}
                 disabled={loading}
-                className="p-2.5 bg-stone-50 hover:bg-stone-100 border border-stone-200 rounded-xl text-stone-600 transition-colors"
+                className="w-10 h-10 flex items-center justify-center bg-white hover:bg-stone-50 border border-stone-900/[0.12] rounded-lg text-stone-500 transition-colors"
                 title="Refresh users"
+                aria-label="Refresh users"
               >
-                <RefreshCw className={cn("w-4 h-4", loading && "animate-spin text-[#E54818]")} />
+                <RefreshCw className={cn("w-4 h-4", loading && "animate-spin")} strokeWidth={1.5} />
               </button>
             </div>
           </div>
@@ -834,7 +808,7 @@ export default function UserManagement({ currentUser, onAccessDenied }: UserMana
                     disabled={isSubmitting}
                     className="px-5 py-2.5 bg-[#E54818] text-white rounded-xl text-xs font-medium hover:bg-[#C83A0F] shadow-sm disabled:opacity-60 transition-colors"
                   >
-                    {isSubmitting ? 'Creating User...' : 'Create Account'}
+                    {isSubmitting ? 'Creating user' : 'Create account'}
                   </button>
                 </div>
               </form>
